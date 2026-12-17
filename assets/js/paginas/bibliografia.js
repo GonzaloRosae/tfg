@@ -8,7 +8,11 @@
       var doi = String(r.doi).replace(/^https?:\/\/(dx\.)?doi\.org\//i, "");
       return ' <a href="https://doi.org/' + TFG.esc(doi) + '" target="_blank" rel="noopener">https://doi.org/' + TFG.esc(doi) + "</a>";
     }
-    if (r.url) return ' <a href="' + TFG.esc(r.url) + '" target="_blank" rel="noopener">' + TFG.esc(r.url) + "</a>";
+    if (r.url) {
+      var label = /\.pdf(?:[?#]|$)/i.test(r.url) ? "Abrir PDF" : "Consultar fuente";
+      return ' <a href="' + TFG.esc(r.url) + '" target="_blank" rel="noopener" aria-label="' +
+        TFG.esc(label + " · " + r.authors + " (" + r.year + ")") + '">' + label + "</a>";
+    }
     return "";
   }
 
@@ -68,9 +72,17 @@
       var html = '<p class="recuento">' + refs.length + " referencias" +
         (pending ? ", " + pending + " por completar" : "") + ".</p>";
 
-      themes.forEach(function (theme) {
+      var activeThemes = themes.filter(function (theme) {
+        return refs.some(function (r) { return r.theme === theme; });
+      });
+      if (activeThemes.length > 1) {
+        html += '<nav aria-label="Temas de la bibliografía">' + activeThemes.map(function (theme) {
+          return '<a href="#tema-' + TFG.slug(theme) + '">' + TFG.esc(theme) + "</a>";
+        }).join(" · ") + "</nav>";
+      }
+
+      activeThemes.forEach(function (theme) {
         var group = refs.filter(function (r) { return r.theme === theme; });
-        if (!group.length) return;
         group.sort(function (a, b) { return sortKey(a).localeCompare(sortKey(b), "es"); });
         html += '<section aria-labelledby="tema-' + TFG.slug(theme) + '"><h2 id="tema-' + TFG.slug(theme) + '">' + TFG.esc(theme) + "</h2>" +
           '<ul class="referencias">' + group.map(function (r) { return reference(r, canEdit); }).join("") + "</ul></section>";
@@ -81,6 +93,10 @@
         html += "<section><h2>Sin tema</h2><ul class=\"referencias\">" + loose.map(function (r) { return reference(r, canEdit); }).join("") + "</ul></section>";
       }
       el.innerHTML = html;
+      if (location.hash.indexOf("#tema-") === 0) {
+        var target = document.getElementById(location.hash.slice(1));
+        if (target) target.scrollIntoView();
+      }
 
       if (canEdit) {
         TFG.gh.wireDeletes(el, {
