@@ -19,7 +19,7 @@
  */
 window.TFG_CONFIG = {
   repo: {
-    owner: "gonzalo-rosae",
+    owner: "GonzaloRosae",
     name: "tfg",
     branch: "main"
   },
@@ -27,7 +27,7 @@ window.TFG_CONFIG = {
   email: "gonzalo.delarosapalacio@alum.uca.es",
 
   giscus: {
-    repo: "gonzalo-rosae/tfg",
+    repo: "GonzaloRosae/tfg",
     repoId: "PEGA_AQUI_EL_REPO_ID",          // empieza por «R_»
     category: "Comentarios",
     categoryId: "PEGA_AQUI_EL_CATEGORY_ID",  // empieza por «DIC_»
