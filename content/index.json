@@ -2,6 +2,7 @@
   "_ayuda": "Una línea por archivo Markdown. Añade las nuevas al principio de su lista y termínalas en coma (la última línea de cada lista va sin coma). Si un dato no coincide con el del archivo .md, la web usa el del archivo .md.",
 
   "avances": [
+    { "file": "avances/2026-12-17-prueba.md", "title": "prueba", "date": "2026-12-17", "phase": "diseño", "tags": ["prueba"], "summary": "hosafjas fkaslf as 17/12/2026@#" },
     { "file": "avances/2026-12-17-reunion-inicial-acuerdos.md", "title": "Reunión inicial con Luis Escoriza: acuerdos", "date": "2026-12-17", "phase": "diseño", "tags": ["reunión", "acuerdos"], "summary": "Luis aprueba el planteamiento y la grabación en vídeo; siguiente paso, el índice en sucio; muestra de jóvenes universitarios en torno a 20 personas; plan B con otros alófonos como la /t/ en /st/; Luis consultará al ILA lo de las grabadoras o la cámara anecoica." },
     { "file": "avances/2026-12-17-primer-borrador-indice.md", "title": "Primer borrador del índice en sucio", "date": "2026-12-17", "phase": "diseño", "tags": ["índice", "estado del arte"], "summary": "Índice con marco teórico, bibliografía verificada y metodología esbozada, listo para corregir y enviar a Luis." },
     { "file": "avances/2026-12-16-idea-codificador-multimodal.md", "title": "Idea: codificador multimodal de /b/", "date": "2026-12-16", "phase": "diseño", "tags": ["metodología", "herramienta"], "summary": "Herramienta web local que codifica tokens de /b/ con diagnósticos acústico y visual separados y adjudicación humana." },
