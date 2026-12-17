@@ -28,9 +28,9 @@ window.TFG_CONFIG = {
 
   giscus: {
     repo: "GonzaloRosae/tfg",
-    repoId: "PEGA_AQUI_EL_REPO_ID",          // empieza por «R_»
-    category: "Comentarios",
-    categoryId: "PEGA_AQUI_EL_CATEGORY_ID",  // empieza por «DIC_»
+    repoId: "R_kgDOWXNI8A",
+    category: "Announcements",
+    categoryId: "DIC_kwDOWXNI8M4DNtSX",
     lang: "es"
   }
 };

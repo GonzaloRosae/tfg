@@ -2,7 +2,8 @@
 
 Diario de avances del TFG de Gonzalo de la Rosa Palacio (Grado en Lingüística y Lenguas Aplicadas, Universidad de Cádiz), tutorizado por Luis Escoriza Morera.
 
-- Web publicada: <https://gonzalorosae.github.io/tfg/>
+- Web publicada: <https://gonzalorosae.es/tfg/> (la dirección <https://gonzalorosae.github.io/tfg/> redirige ahí)
+- Repositorio: <https://github.com/GonzaloRosae/tfg>
 - Es una web estática hecha a mano: HTML, CSS y JavaScript, sin compilación y sin nada que instalar. GitHub Pages sirve los archivos tal cual.
 - Todo se puede actualizar desde el navegador, en github.com, sin tener el proyecto en tu ordenador.
 
@@ -185,32 +186,29 @@ En la bibliografía, `status` es `verificada` o `por completar` (esta última mu
 
 ---
 
-## 8. Publicar la web (una sola vez)
+## 8. Cómo se publica
 
-1. En GitHub, crea un repositorio **público** y vacío llamado `tfg` (sin README, sin licencia, sin .gitignore).
-2. En la carpeta del proyecto, conecta y sube:
+Ya está configurado; esta sección es solo de referencia.
 
-   ```
-   git remote add origin https://github.com/GonzaloRosae/tfg.git
-   git push -u origin main
-   ```
-
-3. En el repositorio: **Settings → Pages → Build and deployment → Source: Deploy from a branch**. Elige la rama `main` y la carpeta **`/ (root)`** (no `/docs`: esa carpeta es la de los documentos). Guarda.
-4. En uno o dos minutos la web estará en <https://gonzalorosae.github.io/tfg/>.
-
-No hace falta GitHub Actions: cada cambio que guardes en `main` se publica solo. El archivo vacío `.nojekyll` es importante: sin él, GitHub transformaría los `.md` y la web no podría leerlos.
+- El repositorio es `GonzaloRosae/tfg` y es **público**.
+- GitHub Pages publica la rama `main` desde la carpeta **`/ (root)`** (en **Settings → Pages**, «Deploy from a branch»). No elijas `/docs`: esa carpeta es la de los documentos.
+- La cuenta GonzaloRosae tiene el dominio propio `gonzalorosae.es` en su web personal (repositorio `GonzaloRosae.github.io`), así que esta web sale en <https://gonzalorosae.es/tfg/>. Si algún día creas una carpeta `tfg` en la web personal, quedaría tapada por esta.
+- No hace falta GitHub Actions: cada cambio que guardes en `main` se publica solo en uno o dos minutos.
+- El archivo vacío `.nojekyll` es importante: sin él, GitHub transformaría los `.md` y la web no podría leerlos.
 
 ---
 
 ## 9. Activar los comentarios (giscus)
 
-Los comentarios se guardan en GitHub Discussions del propio repositorio. Mientras no los actives, la web muestra un aviso en su lugar.
+Los comentarios se guardan en GitHub Discussions del propio repositorio, en la categoría **Announcements**. Es una categoría de formato «Announcement»: solo giscus y tú podéis abrir hilos nuevos, y los demás responden dentro.
 
-1. **Activa Discussions:** en el repositorio, **Settings → General → Features**, marca **Discussions**.
-2. **Crea una categoría para los comentarios:** en la pestaña **Discussions**, pulsa el lápiz junto a **Categories → New category**. Nombre: `Comentarios`. Formato: **Announcement** (así solo giscus y tú podéis abrir hilos nuevos; los demás responden dentro). Guarda.
-3. **Instala la app de giscus:** entra en <https://github.com/apps/giscus>, pulsa **Install** y elige **Only select repositories → tfg**.
-4. **Consigue los identificadores:** entra en <https://giscus.app/es>. En «Repositorio» escribe `GonzaloRosae/tfg` (debe salir en verde). En «Categoría de Discussion» elige `Comentarios`. Baja hasta «Habilitar giscus»: en el código que aparece, copia el valor de `data-repo-id` (empieza por `R_`) y el de `data-category-id` (empieza por `DIC_`).
-5. **Pégalos en `config.js`:** ábrelo en GitHub, pulsa el lápiz y sustituye `PEGA_AQUI_EL_REPO_ID` y `PEGA_AQUI_EL_CATEGORY_ID` por esos valores. Pulsa **Commit changes**.
+Estado actual:
+
+1. Discussions está activado.
+2. `config.js` ya tiene los identificadores del repositorio (`R_...`) y de la categoría Announcements (`DIC_...`).
+3. **Falta instalar la app de giscus** (solo una vez): entra en <https://github.com/apps/giscus>, pulsa **Install** y elige **Only select repositories → tfg**. Hasta entonces, los comentarios no cargan.
+
+Si algún día quieres usar otra categoría, entra en <https://giscus.app/es>, escribe `GonzaloRosae/tfg` en «Repositorio», elige la categoría y copia los valores de `data-category` y `data-category-id` del código que aparece en `category` y `categoryId` de `config.js`.
 
 Detalles:
 
@@ -237,7 +235,7 @@ y abre <http://localhost:8000/>.
 ## 11. Privacidad
 
 - **El repositorio tiene que ser público** (GitHub Pages gratuito y giscus lo exigen). Cualquiera que entre en github.com/GonzaloRosae/tfg puede leer todos los archivos, y GitHub sí aparece en los buscadores. Escribe pensando en que es público.
-- Las páginas llevan `noindex, nofollow` para que la web no aparezca en los buscadores. El `robots.txt` está incluido, pero los buscadores solo leen el que está en la raíz del dominio (`gonzalorosae.github.io/robots.txt`), así que la protección real son las etiquetas `noindex`.
+- Las páginas llevan `noindex, nofollow` para que la web no aparezca en los buscadores. El `robots.txt` está incluido, pero los buscadores solo leen el que está en la raíz del dominio (aquí, `gonzalorosae.es/robots.txt`, que es el de la web personal), así que la protección real son las etiquetas `noindex`.
 - No subas nunca grabaciones, datos de participantes ni información personal de nadie más allá de tu nombre y el de Luis.
 - Los commits llevan el nombre y el correo configurados en git. Si prefieres no mostrar tu correo, GitHub ofrece una dirección `noreply` en **Settings → Emails**.
 
