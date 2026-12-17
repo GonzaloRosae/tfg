@@ -473,7 +473,8 @@
       '<div class="pie-interior">' +
       "<p>Diario de avances del TFG de <strong>Gonzalo de la Rosa Palacio</strong>, tutorizado por Luis Escoriza Morera. " +
       "Grado en Lingüística y Lenguas Aplicadas, Universidad de Cádiz.</p>" +
-      '<p>Página compartida solo por enlace. <a href="' + TFG.esc(repoBase()) + '" target="_blank" rel="noopener">Contenido en GitHub</a></p>' +
+      "<p>Página compartida solo por enlace." +
+      (TFG.canEdit() ? ' <a href="' + TFG.esc(repoBase()) + '" target="_blank" rel="noopener">Contenido en GitHub</a>' : "") + "</p>" +
       "</div>";
   }
 
