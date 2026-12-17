@@ -61,9 +61,12 @@
         (older ? '<a class="anterior" href="entrada.html?id=' + encodeURIComponent(older.slug) + '">← ' + TFG.mdInline(older.title) + "</a>" : "") +
         (newer ? '<a class="siguiente" href="entrada.html?id=' + encodeURIComponent(newer.slug) + '">' + TFG.mdInline(newer.title) + " →</a>" : "") +
         "</nav>" +
-        TFG.commentsSection("hilo-entrada");
+        TFG.commentsSection("comentar-entrada");
 
-      TFG.mountComments(document.getElementById("hilo-entrada"), "avances/" + e.slug);
+      TFG.commentForm(document.getElementById("comentar-entrada"), {
+        title: "Avance: " + e.title,
+        url: location.href.split("#")[0]
+      });
     }).catch(function (err) {
       TFG.fail(el, err);
     });

@@ -13,7 +13,7 @@ Diario de avances del TFG de Gonzalo de la Rosa Palacio (Grado en Lingüística 
 
 ```
 index.html, avances.html, ...   Las páginas de la web (casi no hace falta tocarlas)
-config.js                       Configuración: repositorio, correo y comentarios (giscus)
+config.js                       Configuración: repositorio, correo y clave del formulario de comentarios
 
 content/
   index.json                    El índice de contenidos: una línea por archivo .md
@@ -134,7 +134,7 @@ answer: "Texto de la respuesta, en una sola línea."
 answer_date: "2027-01-12"
 ```
 
-Cada pregunta tiene su propio hilo de comentarios. Además, la página tiene botones **Enviar un comentario por correo** y **Responder por correo**, para que Luis pueda contestar aunque no tenga cuenta de GitHub.
+Debajo de cada pregunta hay un formulario de comentarios (sección 9): la respuesta de Luis te llega por correo y tú la pasas a la pregunta. La página tiene además los botones **Enviar un comentario por correo** y **Responder por correo**, que abren directamente su programa de correo.
 
 ---
 
@@ -198,23 +198,52 @@ Ya está configurado; esta sección es solo de referencia.
 
 ---
 
-## 9. Activar los comentarios (giscus)
+## 9. Comentarios (formulario que llega por correo)
 
-Los comentarios se guardan en GitHub Discussions del propio repositorio, en la categoría **Announcements**. Es una categoría de formato «Announcement»: solo giscus y tú podéis abrir hilos nuevos, y los demás responden dentro.
+Al final de cada entrada de avances, del índice en sucio, de la metodología y de cada pregunta hay un formulario con dos campos, **Nombre** y **Comentario**, y el botón **Enviar comentario**. Quien comenta no necesita ninguna cuenta. Lo que escribe te llega por correo a través de Web3Forms (<https://web3forms.com>), un servicio gratuito que reenvía formularios. Los comentarios **no se publican solos** en la web: tú decides qué pasar a la página.
 
-Estado actual:
+### Conseguir la clave de Web3Forms (una sola vez)
 
-1. Discussions está activado.
-2. `config.js` ya tiene los identificadores del repositorio (`R_...`) y de la categoría Announcements (`DIC_...`).
-3. **Falta instalar la app de giscus** (solo una vez): entra en <https://github.com/apps/giscus>, pulsa **Install** y elige **Only select repositories → tfg**. Hasta entonces, los comentarios no cargan.
+1. Entra en <https://web3forms.com>. En el cuadro para crear la clave de acceso («Create Access Key»), escribe el correo en el que quieres recibir los comentarios, por ejemplo `gonzalo.delarosapalacio@alum.uca.es`, y envíalo. No hace falta crear una cuenta ni contraseña.
+2. Te llega un correo de Web3Forms con la clave: una serie larga de letras y números separados por guiones. Si no aparece en unos minutos, mira en la carpeta de correo no deseado.
+3. Abre `config.js` en GitHub, pulsa el lápiz y sustituye `PEGA_AQUI_TU_CLAVE_DE_WEB3FORMS` por la clave, sin borrar las comillas:
 
-Si algún día quieres usar otra categoría, entra en <https://giscus.app/es>, escribe `GonzaloRosae/tfg` en «Repositorio», elige la categoría y copia los valores de `data-category` y `data-category-id` del código que aparece en `category` y `categoryId` de `config.js`.
+   ```
+   web3forms: {
+     accessKey: "aquí-va-la-clave-que-te-ha-llegado"
+   }
+   ```
+
+4. Pulsa **Commit changes**. En uno o dos minutos el formulario ya funciona. Para probarlo, deja un comentario de prueba en cualquier entrada y comprueba que te llega el correo.
+
+La clave puede quedar a la vista en el repositorio público: según Web3Forms, solo sirve para enviarte correos a ti. Si algún día empieza a llegarte spam, pide una clave nueva con el mismo correo y cámbiala en `config.js`.
+
+Mientras la clave no esté puesta, el formulario se ve, pero al enviarlo muestra un aviso con un enlace para mandar el comentario por correo.
+
+### Cómo funciona en el día a día
+
+1. **Luis comenta.** Escribe su nombre y su comentario al final de una entrada, de una página o de una pregunta, y pulsa **Enviar comentario**. Sin salir de la página, ve el aviso «Comentario enviado. Gracias, Luis.».
+2. **Te llega un correo** con el asunto **[TFG web] Nuevo comentario**. Dentro van `Nombre`, `Comentario` y dos datos para saber a qué se refiere: `Pagina` (el título de la entrada, de la página o de la pregunta, por ejemplo «Avance: Reunión inicial con Luis Escoriza: acuerdos» o «Pregunta: …») y `URL` (la dirección exacta).
+3. **Lo pasas a la web:**
+   - **Comentario sobre una entrada de avances:** abre la entrada, pulsa **Editar esta entrada en GitHub** y añade el comentario al final del texto, por ejemplo:
+
+     ```
+     ## Comentario de Luis (12 de enero de 2027)
+
+     > Texto del comentario.
+     ```
+
+   - **Respuesta a una pregunta:** pulsa **Editar en GitHub** en la pregunta y márcala como respondida (sección 4): `status: "respondida"`, la respuesta en `answer` y la fecha en `answer_date`. La pregunta pasa sola al grupo «Respondidas».
+   - **Comentario sobre el índice en sucio o la metodología:** pulsa **Editar esta página en GitHub** y corrige o añade lo que haga falta.
+4. Pulsa **Commit changes**. En uno o dos minutos el cambio está en la web.
+
+Si el envío falla (sin conexión, clave mal copiada o un fallo de Web3Forms), el formulario no borra nada y muestra un aviso con un enlace a tu correo. Ese enlace abre el programa de correo de Luis con el comentario ya copiado, así que no se pierde.
 
 Detalles:
 
-- Para comentar hace falta una cuenta de GitHub. Por eso la página de preguntas tiene también los botones de correo.
-- Cada entrada, la metodología, el índice en sucio y cada pregunta tienen su propio hilo. El hilo se crea en Discussions con el primer comentario y se llama como el archivo, por ejemplo `avances/2026-12-17-reunion-inicial-acuerdos`. **Si cambias el nombre de un archivo, su hilo antiguo deja de mostrarse** (no se borra, sigue en Discussions).
-- Los comentarios cambian a modo claro u oscuro junto con la web.
+- El formulario lleva un campo oculto (`botcheck`) que las personas no ven y que Web3Forms usa para filtrar envíos automáticos de spam.
+- No se pide el correo de Luis. Para contestarle, escríbele tú directamente.
+- Si cambias el título de una entrada, los correos nuevos llevan el título nuevo; los antiguos conservan el que tenía al enviarse.
 
 ---
 
@@ -234,9 +263,10 @@ y abre <http://localhost:8000/>.
 
 ## 11. Privacidad
 
-- **El repositorio tiene que ser público** (GitHub Pages gratuito y giscus lo exigen). Cualquiera que entre en github.com/GonzaloRosae/tfg puede leer todos los archivos, y GitHub sí aparece en los buscadores. Escribe pensando en que es público.
+- **El repositorio tiene que ser público** (GitHub Pages gratuito lo exige). Cualquiera que entre en github.com/GonzaloRosae/tfg puede leer todos los archivos, y GitHub sí aparece en los buscadores. Escribe pensando en que es público.
 - Las páginas llevan `noindex, nofollow` para que la web no aparezca en los buscadores. El `robots.txt` está incluido, pero los buscadores solo leen el que está en la raíz del dominio (aquí, `gonzalorosae.es/robots.txt`, que es el de la web personal), así que la protección real son las etiquetas `noindex`.
 - No subas nunca grabaciones, datos de participantes ni información personal de nadie más allá de tu nombre y el de Luis.
+- Los comentarios del formulario pasan por Web3Forms y te llegan por correo; no se guardan en el repositorio ni se publican en la web hasta que tú los copies. Al copiarlos, deja fuera cualquier dato personal que no deba ser público.
 - Los commits llevan el nombre y el correo configurados en git. Si prefieres no mostrar tu correo, GitHub ofrece una dirección `noreply` en **Settings → Emails**.
 
 ---
@@ -253,9 +283,9 @@ y abre <http://localhost:8000/>.
 
 Para quien mantenga la web (o para Claude Code):
 
-- `assets/js/app.js`: núcleo. Pinta la cabecera y el pie, gestiona el modo oscuro, carga `content/index.json` y los `.md` (con `fetch`), construye los enlaces de edición a partir de `config.js` y monta giscus.
+- `assets/js/app.js`: núcleo. Pinta la cabecera y el pie, gestiona el modo oscuro, carga `content/index.json` y los `.md` (con `fetch`), construye los enlaces de edición a partir de `config.js` y pinta el formulario de comentarios (`TFG.commentForm`).
 - `assets/js/markdown.js`: un analizador de Markdown propio y pequeño, sin dependencias externas. Admite encabezados, párrafos, negrita, cursiva, enlaces, listas anidadas, citas, tablas, código y líneas horizontales. No admite HTML en bruto (se muestra como texto).
 - `assets/js/paginas/*.js`: un archivo por página. Cada HTML indica su página con `data-page` en `<body>`.
 - La búsqueda se hace en el navegador: lee el índice, los `.md` y `data/documents.json` y no distingue mayúsculas ni tildes.
-- giscus usa `mapping: specific` con un término fijo por hilo (`avances/<archivo>`, `preguntas/<archivo>`, `paginas/<archivo>`), porque todas las entradas comparten la misma página `entrada.html?id=...`.
+- El formulario de comentarios envía con `fetch` un JSON a `https://api.web3forms.com/submit` con `access_key`, `subject` («[TFG web] Nuevo comentario»), `from_name`, `Pagina`, `URL`, `Nombre` y `Comentario` (más `botcheck` si un robot marca la casilla oculta). Muestra la confirmación o el error en la misma página, sin recargarla.
 - No hay compilación: lo que está en `main` es exactamente lo que se publica.

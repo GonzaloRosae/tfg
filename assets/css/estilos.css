@@ -1049,18 +1049,121 @@ th {
   gap: 0.5rem;
 }
 
-.hilo {
-  margin-top: 1rem;
-}
-
-.hilo:empty {
-  display: none;
-}
-
 .pregunta:target,
 .objetivo {
   outline: 2px solid var(--acento);
   outline-offset: 2px;
+}
+
+/* ---------- Formulario de comentarios ---------- */
+
+.form-comentario {
+  display: grid;
+  gap: 0.85rem;
+  max-width: var(--ancho-texto);
+  margin-top: 0.5rem;
+}
+
+.form-intro {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.campo {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.campo label {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+}
+
+.tarjeta .campo input,
+.tarjeta .campo textarea {
+  background: var(--fondo);
+}
+
+.campo textarea {
+  resize: vertical;
+  min-height: 7.5rem;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  border-color: var(--acento);
+  outline: 3px solid var(--acento-suave);
+  outline-offset: 0;
+}
+
+.form-comentario .boton:disabled {
+  cursor: progress;
+}
+
+.form-estado:empty {
+  display: none;
+}
+
+.envio-ok,
+.envio-error,
+.envio-aviso {
+  border-radius: var(--radio);
+  padding: 0.85rem 1.1rem;
+  margin: 0;
+}
+
+.envio-ok {
+  background: var(--ok-suave);
+  color: var(--ok);
+  font-weight: 600;
+  margin-top: 0.75rem;
+}
+
+.envio-ok:focus {
+  outline: none;
+}
+
+.envio-aviso {
+  background: var(--atencion-suave);
+  color: var(--atencion);
+}
+
+.envio-error {
+  background: var(--error-suave);
+  color: var(--error);
+}
+
+.envio-error p {
+  margin: 0.2rem 0;
+}
+
+.envio-error a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.envio-error .detalle {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.pregunta .comentar {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borde);
 }
 
 /* ---------- Decisiones ---------- */
@@ -1199,7 +1302,8 @@ mark {
   .filtros,
   .buscador,
   .comentarios,
-  .hilo,
+  .comentar,
+  .form-comentario,
   .ayuda,
   .paginacion,
   .saltar {

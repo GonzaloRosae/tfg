@@ -1,4 +1,4 @@
-/* Preguntas para Luis: cada pregunta con su hilo de comentarios y respuesta por correo. */
+/* Preguntas para Luis: cada pregunta con su propio formulario de comentarios, que llega por correo. */
 (function () {
   "use strict";
   var TFG = window.TFG;
@@ -43,11 +43,10 @@
         : "") +
       (q.missing ? '<p class="aviso aviso-error">No se encuentra el archivo <code>' + TFG.esc(q.path) + "</code>.</p>" : "") +
       '<div class="acciones">' +
-      '<button type="button" class="boton boton-peq" data-hilo="' + TFG.esc(q.slug) + '" aria-expanded="false" aria-controls="hilo-' + TFG.esc(q.slug) + '">Ver comentarios y responder</button>' +
       '<a class="boton boton-sec boton-peq" href="' + TFG.esc(mailto("TFG · Pregunta: " + q.title)) + '">Responder por correo</a>' +
       '<a class="boton boton-sec boton-peq" href="' + TFG.esc(TFG.editUrl(q.path)) + '" target="_blank" rel="noopener">Editar en GitHub</a>' +
       "</div>" +
-      '<div class="hilo" id="hilo-' + TFG.esc(q.slug) + '"></div>' +
+      '<div class="comentar" data-pregunta="' + TFG.esc(q.slug) + '"></div>' +
       "</article>";
   }
 
@@ -69,37 +68,6 @@
       "<p><strong>Para marcarla como respondida:</strong> pulsa <strong>Editar en GitHub</strong> en la pregunta y deja la cabecera así (la respuesta en una sola línea):</p>" +
       "<pre><code>" + TFG.esc('status: "respondida"\nanswer: "Texto de la respuesta."\nanswer_date: "' + today + '"') + "</code></pre>";
 
-    function closeAll() {
-      el.querySelectorAll("[data-hilo]").forEach(function (b) {
-        b.setAttribute("aria-expanded", "false");
-        b.textContent = "Ver comentarios y responder";
-      });
-      el.querySelectorAll(".hilo").forEach(function (h) { h.innerHTML = ""; });
-    }
-
-    function open(slug, scroll) {
-      var button = el.querySelector('[data-hilo="' + CSS.escape(slug) + '"]');
-      var host = document.getElementById("hilo-" + slug);
-      if (!button || !host) return;
-      closeAll();
-      button.setAttribute("aria-expanded", "true");
-      button.textContent = "Ocultar comentarios";
-      TFG.mountComments(host, "preguntas/" + slug);
-      // La dirección con #pregunta permite volver al mismo hilo tras iniciar sesión en GitHub.
-      try { history.replaceState(null, "", location.pathname + location.search + "#" + slug); } catch (e) { /* sin historial */ }
-      if (scroll) document.getElementById(slug).scrollIntoView({ block: "start" });
-    }
-
-    el.addEventListener("click", function (ev) {
-      var b = ev.target.closest("[data-hilo]");
-      if (!b) return;
-      if (b.getAttribute("aria-expanded") === "true") {
-        closeAll();
-      } else {
-        open(b.getAttribute("data-hilo"), false);
-      }
-    });
-
     TFG.loadCollection("preguntas").then(function (list) {
       var pending = list.filter(function (q) { return !answered(q); });
       var done = list.filter(answered);
@@ -112,8 +80,14 @@
       }
       el.innerHTML = html;
 
-      var hash = decodeURIComponent(location.hash.slice(1));
-      if (hash && document.getElementById(hash)) open(hash, true);
+      var base = location.href.split("#")[0];
+      list.forEach(function (q) {
+        TFG.commentForm(el.querySelector('[data-pregunta="' + CSS.escape(q.slug) + '"]'), {
+          title: "Pregunta: " + q.title,
+          url: base + "#" + q.slug
+        });
+      });
+      TFG.highlightHash();
     }).catch(function (err) {
       TFG.fail(el, err);
     });

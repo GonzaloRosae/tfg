@@ -1,6 +1,6 @@
 /*
  * Núcleo de la web: cabecera, pie, modo oscuro, carga de contenido,
- * enlaces de edición en GitHub y comentarios con giscus.
+ * enlaces de edición en GitHub y formulario de comentarios (Web3Forms).
  * Cada página tiene además su propio archivo en assets/js/paginas/.
  */
 (function () {
@@ -310,57 +310,117 @@
       try { localStorage.setItem("tfg-tema", t); } catch (e) { /* sin almacenamiento */ }
     }
     paintThemeButton();
-    var frame = document.querySelector("iframe.giscus-frame");
-    if (frame && frame.contentWindow) {
-      frame.contentWindow.postMessage({ giscus: { setConfig: { theme: TFG.theme() } } }, "https://giscus.app");
-    }
   };
 
-  /* ---------- Comentarios (giscus) ---------- */
+  /* ---------- Comentarios: formulario que llega por correo (Web3Forms) ---------- */
 
-  TFG.giscusReady = function () {
-    var g = C.giscus || {};
-    return !!(g.repo && g.repoId && g.categoryId && !/PEGA_AQUI/.test(g.repoId + g.categoryId));
+  var WEB3FORMS_URL = "https://api.web3forms.com/submit";
+  var SUBJECT = "[TFG web] Nuevo comentario";
+  var formCount = 0;
+
+  TFG.formReady = function () {
+    var key = (C.web3forms && C.web3forms.accessKey) || "";
+    return !!key && !/PEGA_AQUI/.test(key);
   };
 
-  // term: identificador fijo del hilo, por ejemplo «avances/2026-12-17-reunion-inicial-acuerdos».
-  TFG.mountComments = function (host, term) {
+  function mailtoFallback(data) {
+    var body = "Página: " + (data.Pagina || "") + "\nDirección: " + (data.URL || "") + "\n\n" + (data.Comentario || "");
+    return "mailto:" + C.email +
+      "?subject=" + encodeURIComponent("[TFG web] Comentario sobre: " + (data.Pagina || "la web")) +
+      "&body=" + encodeURIComponent(body);
+  }
+
+  function showError(status, data, detail) {
+    status.innerHTML =
+      '<div class="envio-error" role="alert">' +
+      "<p><strong>No se ha podido enviar el comentario.</strong></p>" +
+      '<p>Puedes enviármelo por correo a <a href="' + TFG.esc(mailtoFallback(data)) + '">' + TFG.esc(C.email) + "</a>" +
+      " (el enlace abre tu correo con el comentario ya copiado).</p>" +
+      (detail ? '<p class="detalle">Detalle: ' + TFG.esc(detail) + "</p>" : "") +
+      "</div>";
+  }
+
+  function hidden(form, name, value) {
+    var input = document.createElement("input");
+    input.type = "hidden";
+    input.name = name;
+    input.value = value;
+    form.insertBefore(input, form.firstChild);
+  }
+
+  // Pinta el formulario de comentarios dentro de host.
+  // context.title identifica la página o la entrada en el correo; context.url es su dirección.
+  TFG.commentForm = function (host, context) {
     if (!host) return;
-    document.querySelectorAll(".giscus").forEach(function (el) { el.remove(); });
-    if (!TFG.giscusReady()) {
-      host.innerHTML = '<p class="aviso">Los comentarios se activarán en cuanto se configure giscus en <code>config.js</code>.</p>';
-      return;
-    }
-    if (location.protocol === "file:") {
-      host.innerHTML = '<p class="aviso">Los comentarios solo funcionan en la versión publicada de la web.</p>';
-      return;
-    }
-    var g = C.giscus;
-    host.innerHTML = "";
-    var box = document.createElement("div");
-    box.className = "giscus";
-    host.appendChild(box);
-    var s = document.createElement("script");
-    var attrs = {
-      "data-repo": g.repo,
-      "data-repo-id": g.repoId,
-      "data-category": g.category,
-      "data-category-id": g.categoryId,
-      "data-mapping": "specific",
-      "data-term": term,
-      "data-strict": "1",
-      "data-reactions-enabled": "1",
-      "data-emit-metadata": "0",
-      "data-input-position": "top",
-      "data-theme": TFG.theme(),
-      "data-lang": g.lang || "es",
-      "data-loading": "lazy"
-    };
-    Object.keys(attrs).forEach(function (k) { s.setAttribute(k, attrs[k]); });
-    s.src = "https://giscus.app/client.js";
-    s.async = true;
-    s.crossOrigin = "anonymous";
-    host.appendChild(s);
+    var n = ++formCount;
+    host.innerHTML =
+      '<form class="form-comentario" action="' + WEB3FORMS_URL + '" method="POST">' +
+      '<p class="form-intro">Luis: puedes dejar aquí tu comentario; me llegará por correo y lo incorporaré a esta página.</p>' +
+      '<input type="checkbox" name="botcheck" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none;">' +
+      '<div class="campo"><label for="nombre-' + n + '">Nombre</label>' +
+      '<input id="nombre-' + n + '" name="Nombre" type="text" autocomplete="name" maxlength="120" required></div>' +
+      '<div class="campo"><label for="comentario-' + n + '">Comentario</label>' +
+      '<textarea id="comentario-' + n + '" name="Comentario" rows="5" maxlength="8000" required></textarea></div>' +
+      '<div><button class="boton" type="submit">Enviar comentario</button></div>' +
+      '<div class="form-estado" aria-live="polite"></div>' +
+      "</form>";
+
+    var form = host.querySelector("form");
+    hidden(form, "URL", context.url || location.href);
+    hidden(form, "Pagina", context.title || document.title);
+    hidden(form, "from_name", "Web del TFG");
+    hidden(form, "subject", SUBJECT);
+    hidden(form, "access_key", (C.web3forms && C.web3forms.accessKey) || "");
+
+    var button = form.querySelector('button[type="submit"]');
+    var status = form.querySelector(".form-estado");
+
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var data = {};
+      new FormData(form).forEach(function (v, k) { data[k] = v; });
+      data.access_key = (C.web3forms && C.web3forms.accessKey) || "";
+      status.innerHTML = "";
+
+      if (!String(data.Nombre || "").trim() || !String(data.Comentario || "").trim()) {
+        status.innerHTML = '<p class="envio-aviso">Escribe tu nombre y el comentario antes de enviarlo.</p>';
+        return;
+      }
+      if (!TFG.formReady()) {
+        showError(status, data, "el formulario aún no tiene la clave de Web3Forms (config.js).");
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Enviando…";
+
+      fetch(WEB3FORMS_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data)
+      })
+        .then(function (r) {
+          return r.json().catch(function () { return { success: false, message: "respuesta no válida (" + r.status + ")" }; });
+        })
+        .then(function (res) {
+          if (!res || res.success !== true) {
+            var msg = (res && (res.message || (res.body && res.body.message) || res.error)) || "error desconocido";
+            throw new Error(msg);
+          }
+          var ok = document.createElement("p");
+          ok.className = "envio-ok";
+          ok.setAttribute("role", "status");
+          ok.setAttribute("tabindex", "-1");
+          ok.textContent = "Comentario enviado. Gracias, Luis.";
+          form.replaceWith(ok);
+          ok.focus();
+        })
+        .catch(function (err) {
+          button.disabled = false;
+          button.textContent = "Enviar comentario";
+          showError(status, data, err && err.message);
+        });
+    });
   };
 
   TFG.commentsSection = function (id) {
