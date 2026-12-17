@@ -10,7 +10,6 @@
 
   "preguntas": [
     { "file": "preguntas/2026-12-17-muestra-cadiz-o-cadiz-y-jerez.md", "title": "¿Muestra de 20 personas de Cádiz o 10 de Cádiz y 10 de Jerez?", "date": "2026-12-17", "status": "pendiente" },
-    { "file": "preguntas/2026-12-17-audios-aliaa-piloto.md", "title": "¿Te parece bien que pida a Alfredo Herrero de Haro los audios de «jabalí» y «lobezno» del ALIAA como piloto acústico previo?", "date": "2026-12-17", "status": "pendiente" },
     { "file": "preguntas/2026-12-17-herramienta-codificacion-asistida.md", "title": "Cuando el diseño esté cerrado, ¿te planteo la herramienta de codificación asistida con validación contra codificación manual?", "date": "2026-12-17", "status": "pendiente" }
   ],
 
