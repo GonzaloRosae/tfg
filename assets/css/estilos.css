@@ -1241,6 +1241,10 @@ fieldset.campo legend {
   background: transparent;
 }
 
+.acciones-entrada {
+  margin: 0.75rem 0 0;
+}
+
 .boton-peligro:hover {
   background: var(--error-suave);
   color: var(--error);

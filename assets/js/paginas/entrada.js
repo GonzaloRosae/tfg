@@ -61,8 +61,7 @@
         (canEdit
           ? '<a class="boton" href="editar.html?id=' + encodeURIComponent(e.slug) + '">Editar</a>' +
             '<button type="button" class="boton boton-peligro" id="b-borrar-entrada">Borrar</button>'
-          : "") +
-        TFG.editButton(e.path, "Editar esta entrada en GitHub") + "</p>" +
+          : TFG.editButton(e.path, "Editar esta entrada en GitHub")) + "</p>" +
         '<div id="estado-borrado" aria-live="polite"></div>' +
         '<nav class="paginacion" aria-label="Otras entradas">' +
         (older ? '<a class="anterior" href="entrada.html?id=' + encodeURIComponent(older.slug) + '">← ' + TFG.mdInline(older.title) + "</a>" : "") +

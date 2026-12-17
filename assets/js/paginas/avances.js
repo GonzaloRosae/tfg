@@ -30,13 +30,20 @@
     return "avances.html?etiqueta=" + encodeURIComponent(tag);
   }
 
-  function card(e) {
-    return '<li class="tarjeta entrada">' +
+  function card(e, canEdit) {
+    return '<li class="tarjeta entrada" data-slug="' + TFG.esc(e.slug) + '">' +
       '<div class="meta">' + TFG.dateTag(e.date) + TFG.phaseChip(e.phase) + "</div>" +
       '<h2><a href="entrada.html?id=' + encodeURIComponent(e.slug) + '">' + TFG.mdInline(e.title) + "</a></h2>" +
       (e.summary ? "<p>" + TFG.mdInline(e.summary) + "</p>" : "") +
       (e.tags.length ? "<p>" + e.tags.map(function (t) { return TFG.tagChip(t, tagHref(t)); }).join("") + "</p>" : "") +
       (e.missing ? '<p class="aviso aviso-error">No se encuentra el archivo <code>' + TFG.esc(e.path) + "</code>.</p>" : "") +
+      (canEdit
+        ? '<p class="botones acciones-entrada">' +
+          '<a class="boton boton-sec boton-peq" href="editar.html?id=' + encodeURIComponent(e.slug) + '">Editar</a>' +
+          '<button type="button" class="boton boton-peligro boton-peq" data-borrar="' + TFG.esc(e.slug) + '">Borrar</button>' +
+          "</p>" +
+          '<div class="estado-borrado" aria-live="polite"></div>'
+        : "") +
       "</li>";
   }
 
@@ -51,15 +58,27 @@
     var elFilters = document.getElementById("filtros");
     var elCount = document.getElementById("recuento");
 
-    // Con la edición activada en este navegador, «Nueva entrada» abre el editor de la web.
-    document.getElementById("acciones").innerHTML =
-      (TFG.gh && TFG.gh.canEdit()
-        ? '<a class="boton" href="editar.html">Nueva entrada</a>'
-        : '<a class="boton" href="' + TFG.esc(TFG.newFileUrl("content/avances", today + "-titulo-corto.md", template(today))) +
-          '" target="_blank" rel="noopener">Nueva entrada</a>') +
-      TFG.editButton("content/index.json", "Editar la lista de entradas");
+    // Con la edición activada en este navegador, todo se hace desde la web:
+    // «Nueva entrada» abre el editor y cada tarjeta lleva «Editar» y «Borrar».
+    var canEdit = !!(TFG.gh && TFG.gh.canEdit());
+    document.getElementById("acciones").innerHTML = canEdit
+      ? '<a class="boton" href="editar.html">Nueva entrada</a>'
+      : '<a class="boton" href="' + TFG.esc(TFG.newFileUrl("content/avances", today + "-titulo-corto.md", template(today))) +
+        '" target="_blank" rel="noopener">Nueva entrada</a>' +
+        TFG.editButton("content/index.json", "Editar la lista de entradas");
 
-    document.getElementById("ayuda").innerHTML =
+    if (canEdit) {
+      var sum = document.querySelector("details.ayuda summary");
+      if (sum) sum.textContent = "Cómo añadir, editar y borrar entradas";
+      document.getElementById("ayuda").innerHTML =
+        "<ul>" +
+        "<li><strong>Nueva entrada</strong> abre el editor de la web. Rellena los datos y pulsa <strong>Publicar entrada</strong>.</li>" +
+        "<li><strong>Editar</strong>, en cada entrada, abre el mismo editor con la entrada ya rellena. Pulsa <strong>Guardar cambios</strong>.</li>" +
+        "<li><strong>Borrar</strong> quita la entrada de la web y de esta lista. GitHub guarda una copia en el historial, así que se puede recuperar.</li>" +
+        "<li>Los cambios tardan uno o dos minutos en verse en la web publicada.</li>" +
+        "</ul>" +
+        '<p class="texto-suave">La edición está activada en este navegador. Para desactivarla, ve a <a href="editar.html">Nueva entrada</a> y pulsa «Desactivar».</p>';
+    } else document.getElementById("ayuda").innerHTML =
       "<ol>" +
       "<li>Pulsa <strong>Nueva entrada</strong>. Se abre el editor de GitHub en la carpeta <code>content/avances</code> con esta plantilla ya escrita (si no aparece, cópiala de aquí):</li>" +
       "</ol>" +
@@ -123,7 +142,7 @@
         ? total + (total === 1 ? " entrada" : " entradas")
         : shown.length + " de " + total + " entradas";
       elList.innerHTML = shown.length
-        ? '<ul class="lista-entradas">' + shown.map(card).join("") + "</ul>"
+        ? '<ul class="lista-entradas">' + shown.map(function (e) { return card(e, canEdit); }).join("") + "</ul>"
         : '<p class="aviso">No hay entradas con estos filtros.</p>';
     }
 
@@ -141,6 +160,30 @@
     });
 
     elList.addEventListener("click", function (ev) {
+      var del = ev.target.closest("button[data-borrar]");
+      if (del) {
+        var slug = del.getAttribute("data-borrar");
+        var e = entries.filter(function (x) { return x.slug === slug; })[0];
+        if (!e) return;
+        if (!window.confirm("¿Borrar la entrada «" + e.title + "»? Desaparecerá de la web (GitHub guarda una copia en el historial).")) return;
+        var li = del.closest("li");
+        var status = li.querySelector(".estado-borrado");
+        del.disabled = true;
+        del.textContent = "Borrando…";
+        status.innerHTML = "";
+        TFG.gh.deleteEntry(e.file, e.title).then(function () {
+          TFG.resetCache();
+          entries = entries.filter(function (x) { return x.slug !== slug; });
+          update();
+          elCount.textContent += " · «" + e.title + "» se ha borrado (la web publicada tarda uno o dos minutos en reflejarlo)";
+        }, function (err) {
+          del.disabled = false;
+          del.textContent = "Borrar";
+          status.innerHTML = '<div class="envio-error" role="alert"><p><strong>No se ha podido borrar.</strong></p><p>' +
+            TFG.esc(err.message) + "</p></div>";
+        });
+        return;
+      }
       var a = ev.target.closest("a.etiqueta");
       if (!a) return;
       ev.preventDefault();
