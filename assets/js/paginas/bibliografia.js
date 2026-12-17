@@ -40,11 +40,9 @@
 
   TFG.pages.bibliografia = function () {
     var el = document.getElementById("bibliografia");
-    var canEdit = !!(TFG.gh && TFG.gh.canEdit());
+    var canEdit = TFG.canEdit() && !!TFG.gh;
 
-    document.getElementById("acciones").innerHTML = canEdit
-      ? '<a class="boton" href="editar.html?tipo=referencia">Nueva referencia</a>'
-      : TFG.editButton("data/bibliografia.json", "Editar la bibliografía en GitHub");
+    document.getElementById("acciones").innerHTML = canEdit ? '<a class="boton" href="editar.html?tipo=referencia">Nueva referencia</a>' : "";
 
     if (canEdit) {
       var sum = document.querySelector("details.ayuda summary");
@@ -55,12 +53,9 @@
         "<li><strong>Editar</strong>, en cada referencia, abre el formulario ya relleno; úsalo también para completar las que están «por completar».</li>" +
         "<li><strong>Borrar</strong> la quita de la lista. GitHub guarda una copia en el historial.</li>" +
         "<li>El orden lo pone la web: por tema y, dentro de cada tema, por autor y año.</li>" +
+        "<li>No inventes datos: si falta algo, déjalo vacío y marca «Por completar».</li>" +
         "</ul>";
-    } else document.getElementById("ayuda").innerHTML =
-      '<p>Las referencias están en <code>data/bibliografia.json</code>. Pulsa <a href="' + TFG.esc(TFG.editUrl("data/bibliografia.json")) +
-      '" target="_blank" rel="noopener">Editar la bibliografía en GitHub</a> y añade una ficha a la lista «references», terminada en coma:</p>' +
-      "<pre><code>" + TFG.esc('{ "theme": "Percepción", "authors": "Apellido, N.", "year": "2025", "title": "Título del trabajo", "source": "Revista, 1(1), 1-20", "doi": "", "url": "", "status": "por completar", "note": "Por qué importa, en una línea." },') + "</code></pre>" +
-      "<p>El tema debe ser uno de los de la lista «themes» (puedes añadir temas nuevos ahí). El estado es «verificada» o «por completar». Si tiene DOI, escribe solo el número, por ejemplo <code>10.3989/loquens.2020.067</code>.</p>";
+    }
 
     TFG.fetchJSON("data/bibliografia.json").then(function (data) {
       var refs = data.references || [];

@@ -5,27 +5,6 @@
 
   var PHASE_ORDER = ["diseno", "grabacion", "analisis", "redaccion"];
 
-  function template(today) {
-    return [
-      "---",
-      'title: "Título de la entrada"',
-      'date: "' + today + '"',
-      'phase: "diseño"',
-      "tags: [etiqueta, otra etiqueta]",
-      'summary: "Resumen de una o dos frases."',
-      "documents: []",
-      "---",
-      "",
-      "Texto de la entrada. Puedes usar **negrita**, *cursiva*, listas con guiones y enlaces.",
-      ""
-    ].join("\n");
-  }
-
-  function manifestLine(today) {
-    return '{ "file": "avances/' + today + '-titulo-corto.md", "title": "Título de la entrada", "date": "' + today +
-      '", "phase": "diseño", "tags": ["etiqueta", "otra etiqueta"], "summary": "Resumen de una o dos frases." },';
-  }
-
   function tagHref(tag) {
     return "avances.html?etiqueta=" + encodeURIComponent(tag);
   }
@@ -53,19 +32,14 @@
   }
 
   TFG.pages.avances = function () {
-    var today = TFG.today();
     var elList = document.getElementById("lista");
     var elFilters = document.getElementById("filtros");
     var elCount = document.getElementById("recuento");
 
-    // Con la edición activada en este navegador, todo se hace desde la web:
-    // «Nueva entrada» abre el editor y cada tarjeta lleva «Editar» y «Borrar».
-    var canEdit = !!(TFG.gh && TFG.gh.canEdit());
-    document.getElementById("acciones").innerHTML = canEdit
-      ? '<a class="boton" href="editar.html">Nueva entrada</a>'
-      : '<a class="boton" href="' + TFG.esc(TFG.newFileUrl("content/avances", today + "-titulo-corto.md", template(today))) +
-        '" target="_blank" rel="noopener">Nueva entrada</a>' +
-        TFG.editButton("content/index.json", "Editar la lista de entradas");
+    // Solo con la edición activada en este navegador: «Nueva entrada» abre el editor
+    // de la web y cada tarjeta lleva «Editar» y «Borrar». Sin ella, solo se lee.
+    var canEdit = TFG.canEdit() && !!TFG.gh;
+    document.getElementById("acciones").innerHTML = canEdit ? '<a class="boton" href="editar.html">Nueva entrada</a>' : "";
 
     if (canEdit) {
       var sum = document.querySelector("details.ayuda summary");
@@ -78,18 +52,7 @@
         "<li>Los cambios tardan uno o dos minutos en verse en la web publicada.</li>" +
         "</ul>" +
         '<p class="texto-suave">La edición está activada en este navegador. Para desactivarla, ve a <a href="editar.html">Nueva entrada</a> y pulsa «Desactivar».</p>';
-    } else document.getElementById("ayuda").innerHTML =
-      "<ol>" +
-      "<li>Pulsa <strong>Nueva entrada</strong>. Se abre el editor de GitHub en la carpeta <code>content/avances</code> con esta plantilla ya escrita (si no aparece, cópiala de aquí):</li>" +
-      "</ol>" +
-      "<pre><code>" + TFG.esc(template(today)) + "</code></pre>" +
-      '<ol start="2">' +
-      "<li>Cambia el nombre del archivo: fecha y dos o tres palabras, sin tildes, eñes ni espacios. Por ejemplo <code>" + today + "-piloto-de-grabacion.md</code>.</li>" +
-      "<li>Rellena los datos y escribe el texto. La fase es una de estas: diseño, grabación, análisis, redacción. Pulsa <strong>Commit changes</strong>.</li>" +
-      "<li>Pulsa <strong>Editar la lista de entradas</strong> y añade una línea como esta al principio de la lista «avances», terminada en coma:</li>" +
-      "</ol>" +
-      "<pre><code>" + TFG.esc(manifestLine(today)) + "</code></pre>" +
-      '<ol start="5"><li>Guarda con <strong>Commit changes</strong>. La entrada aparece en la web en uno o dos minutos.</li></ol>';
+    }
 
     var state = { fase: TFG.param("fase") || "", etiqueta: TFG.param("etiqueta") || "" };
     var entries = [];

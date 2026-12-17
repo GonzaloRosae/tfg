@@ -6,7 +6,7 @@
   "use strict";
   var TFG = window.TFG;
 
-  // Con la edición activada, «Editar» abre el editor de la web; si no, GitHub.
+  // Solo con la edición activada: «Editar» abre el editor de la web (o GitHub, si la página no está en él).
   function editButton(path) {
     var gh = TFG.gh;
     if (gh && gh.canEdit()) {

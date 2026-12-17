@@ -25,7 +25,7 @@
     try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; }
   };
   gh.canEdit = function () {
-    return !!gh.token();
+    return TFG.canEdit();
   };
   gh.setToken = function (t) {
     localStorage.setItem(KEY, String(t).trim());

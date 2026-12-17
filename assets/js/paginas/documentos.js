@@ -67,14 +67,15 @@
     var el = document.getElementById("documentos");
     var today = TFG.today();
 
-    document.getElementById("acciones").innerHTML =
+    // Subir documentos sigue haciéndose en GitHub; solo lo ve quien tiene la edición activada.
+    if (TFG.canEdit()) document.getElementById("acciones").innerHTML =
       '<a class="boton" href="' + TFG.esc(TFG.uploadUrl("docs")) + '" target="_blank" rel="noopener">Subir documento</a>' +
       TFG.editButton("data/documents.json", "Editar la lista de documentos");
 
     var example = '{ "id": "indice-en-sucio", "title": "Índice en sucio del TFG", "version": 2, "date": "' + today +
       '", "type": "índice", "file": "docs/indice-en-sucio-tfg-v2.pdf", "notes": "Versión corregida.", "status": "borrador" },';
 
-    document.getElementById("ayuda").innerHTML =
+    if (TFG.canEdit()) document.getElementById("ayuda").innerHTML =
       "<p>Hay dos maneras de añadir un documento:</p>" +
       "<h3>1. Desde GitHub, en el navegador</h3>" +
       "<ol>" +

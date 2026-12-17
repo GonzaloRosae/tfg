@@ -5,25 +5,6 @@
 
   var WHO = { "gonzalo": "Gonzalo", "luis": "Luis", "ambos": "Ambos" };
 
-  function template(today) {
-    return [
-      "---",
-      'title: "Decisión tomada"',
-      'date: "' + today + '"',
-      'who: "ambos"',
-      'rationale: "Motivo en una línea."',
-      "---",
-      "",
-      "Detalles (opcional).",
-      ""
-    ].join("\n");
-  }
-
-  function manifestLine(today) {
-    return '{ "file": "decisiones/' + today + '-decision-corta.md", "title": "Decisión tomada", "date": "' + today +
-      '", "who": "ambos", "rationale": "Motivo en una línea." },';
-  }
-
   function item(d, canEdit) {
     var who = WHO[TFG.normalize(d.who)] || TFG.capitalize(d.who || "");
     var body = String(d.body || "").trim();
@@ -37,7 +18,7 @@
       '<div class="pie-decision"><span>Decidido por ' + TFG.badge(who, "quien") + "</span>" +
       (canEdit
         ? '<span class="acciones-fila">' + TFG.gh.itemButtons("editar.html?tipo=decision&id=" + encodeURIComponent(d.slug), d.slug) + "</span>"
-        : '<a href="' + TFG.esc(TFG.editUrl(d.path)) + '" target="_blank" rel="noopener">Editar en GitHub</a>') +
+        : "") +
       "</div>" +
       (canEdit ? '<div class="estado-borrado" aria-live="polite"></div>' : "") +
       "</div></li>";
@@ -45,14 +26,9 @@
 
   TFG.pages.decisiones = function () {
     var el = document.getElementById("decisiones");
-    var today = TFG.today();
-    var canEdit = !!(TFG.gh && TFG.gh.canEdit());
+    var canEdit = TFG.canEdit() && !!TFG.gh;
 
-    document.getElementById("acciones").innerHTML = canEdit
-      ? '<a class="boton" href="editar.html?tipo=decision">Nueva decisión</a>'
-      : '<a class="boton" href="' + TFG.esc(TFG.newFileUrl("content/decisiones", today + "-decision-corta.md", template(today))) +
-        '" target="_blank" rel="noopener">Nueva decisión</a>' +
-        TFG.editButton("content/index.json", "Editar la lista");
+    document.getElementById("acciones").innerHTML = canEdit ? '<a class="boton" href="editar.html?tipo=decision">Nueva decisión</a>' : "";
 
     if (canEdit) {
       var sum = document.querySelector("details.ayuda summary");
@@ -64,12 +40,7 @@
         "<li><strong>Borrar</strong> la quita de la web. GitHub guarda una copia en el historial.</li>" +
         "<li>Los cambios tardan uno o dos minutos en verse en la web publicada.</li>" +
         "</ul>";
-    } else document.getElementById("ayuda").innerHTML =
-      "<p>Pulsa <strong>Nueva decisión</strong>, cambia el nombre del archivo, rellena los datos y pulsa <strong>Commit changes</strong>. " +
-      "En <code>who</code> escribe Gonzalo, Luis o ambos. Si la plantilla no aparece, cópiala de aquí:</p>" +
-      "<pre><code>" + TFG.esc(template(today)) + "</code></pre>" +
-      "<p>Después, edita <code>content/index.json</code> y añade una línea al principio de la lista «decisiones», terminada en coma:</p>" +
-      "<pre><code>" + TFG.esc(manifestLine(today)) + "</code></pre>";
+    }
 
     TFG.loadCollection("decisiones").then(function (list) {
       el.innerHTML = list.length

@@ -338,6 +338,15 @@ img {
 
 /* ---------- Botones ---------- */
 
+/* Ayudas para añadir contenido: solo con la edición activada (clase «edicion» en <html>). */
+html:not(.edicion) .ayuda {
+  display: none;
+}
+
+.botones:empty {
+  display: none;
+}
+
 .botones {
   display: flex;
   flex-wrap: wrap;

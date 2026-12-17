@@ -28,7 +28,7 @@
       var newer = entries[pos - 1];
       var older = entries[pos + 1];
       var latest = TFG.latestVersions(docs);
-      var canEdit = !!(TFG.gh && TFG.gh.canEdit());
+      var canEdit = TFG.canEdit() && !!TFG.gh;
 
       TFG.setTitle(e.title);
 

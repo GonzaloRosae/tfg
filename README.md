@@ -51,11 +51,13 @@ La web tiene un editor propio para **Avances**, **Preguntas**, **Decisiones**, *
    - **Permissions → Repository permissions → Contents:** **Read and write**.
 3. Pulsa **Generate token**, copia la clave (empieza por `github_pat_`), pégala en `editar.html` y pulsa **Guardar la clave**. La web comprueba que funciona.
 
-La clave se guarda **solo en ese navegador** (no va al repositorio ni a ningún otro sitio). En el móvil o en otro ordenador hay que pegarla otra vez. Luis no tiene clave, así que no ve ningún botón de edición.
+La clave se guarda **solo en ese navegador** (no va al repositorio ni a ningún otro sitio). En el móvil o en otro ordenador hay que pegarla otra vez.
+
+**Quién ve qué.** La web no puede saber quién tiene la sesión de GitHub abierta, así que «ser el autor» es tener la clave puesta en ese navegador. Sin clave (Luis, o tú en un navegador nuevo) la web es solo de lectura: no aparece ningún botón de añadir, editar, borrar o subir, ni las ayudas desplegables de «Cómo añadir…». Solo quedan los formularios de comentarios y, en Preguntas, los botones de correo. `editar.html` no está enlazada desde ningún sitio: para activar la edición en un dispositivo nuevo, escribe su dirección a mano.
 
 **Usarlo:**
 
-Con la edición activada, los botones de GitHub de cada sección se cambian por los del editor:
+Con la edición activada aparecen estos botones:
 
 | Sección | Añadir | Editar y borrar |
 |---|---|---|
@@ -76,13 +78,13 @@ Con la edición activada, los botones de GitHub de cada sección se cambian por 
 - Si cambias la fecha de una entrada ya creada, el nombre del archivo se queda como estaba. No pasa nada: la web ordena por la fecha de dentro.
 - **Desactivar** (al pie del editor) borra la clave de ese navegador. Si pierdes un dispositivo o crees que alguien tiene la clave, bórrala también en GitHub: **Settings → Developer settings → Personal access tokens → Fine-grained tokens**.
 
-El editor no cubre los documentos (sección 3), la portada (`content/paginas/inicio.md`) ni las fases (`data/estado.json`): esos se siguen editando en GitHub. Dos entradas con la misma fecha salen en el orden de `content/index.json`; ese orden no se cambia desde la web.
+El editor no cubre los documentos (sección 3), la portada (`content/paginas/inicio.md`) ni las fases (`data/estado.json`): esos se siguen editando en GitHub, con los botones **Subir documento**, **Editar este resumen en GitHub** y **Editar fases y estado en GitHub**, que también salen solo con la edición activada. Dos entradas con la misma fecha salen en el orden de `content/index.json`; ese orden no se cambia desde la web.
 
 ### La otra forma: el editor de GitHub
 
-Sin la edición activada, todo funciona como antes:
+Si no tienes la clave a mano, puedes editar directamente en GitHub (la web no muestra botones para esto):
 
-1. Abre la página **Avances** de la web y pulsa **Nueva entrada**. Se abre el editor de GitHub en la carpeta `content/avances` con una plantilla ya escrita. (Si no aparece la plantilla, en la misma página, dentro de «Cómo añadir una entrada desde el navegador», está para copiarla.)
+1. Abre <https://github.com/GonzaloRosae/tfg/tree/main/content/avances> y pulsa **Add file → Create new file**.
 2. Cambia el nombre del archivo: la fecha y dos o tres palabras, **sin tildes, sin eñes y sin espacios**. Por ejemplo: `2027-01-10-piloto-de-grabacion.md`.
 3. Rellena la cabecera y escribe el texto debajo:
 
@@ -105,7 +107,7 @@ Sin la edición activada, todo funciona como antes:
    - `documents` es opcional: los `id` de los documentos relacionados, por ejemplo `[indice-en-sucio]`.
 
 4. Pulsa **Commit changes** (y otra vez **Commit changes** en la ventana que se abre).
-5. **Paso obligatorio:** añade el archivo al índice. En la página Avances pulsa **Editar la lista de entradas** (o abre `content/index.json` en GitHub y pulsa el lápiz) y escribe una línea nueva **al principio** de la lista `"avances"`, justo debajo de `"avances": [`, **terminada en coma**:
+5. **Paso obligatorio:** añade el archivo al índice. Abre `content/index.json` en GitHub, pulsa el lápiz y escribe una línea nueva **al principio** de la lista `"avances"`, justo debajo de `"avances": [`, **terminada en coma**:
 
    ```
    { "file": "avances/2027-01-10-piloto-de-grabacion.md", "title": "Piloto de grabación", "date": "2027-01-10", "phase": "diseño", "tags": ["grabación", "piloto"], "summary": "Primera prueba del equipo de grabación." },
@@ -131,8 +133,8 @@ Notas sobre `content/index.json`:
 
 ## 3. Subir un documento
 
-1. En la página **Índice y documentos** pulsa **Subir documento** (abre la subida de GitHub en la carpeta `docs/`). Arrastra el archivo y pulsa **Commit changes**. Usa un nombre sin tildes, eñes ni espacios: `indice-en-sucio-tfg-v2.pdf`.
-2. Pulsa **Editar la lista de documentos** (abre `data/documents.json`) y añade una ficha al principio de la lista `"documents"`, terminada en coma:
+1. Con la edición activada, en la página **Índice y documentos** pulsa **Subir documento** (abre la subida de GitHub en la carpeta `docs/`; sin la clave, entra en la carpeta `docs/` del repositorio y pulsa **Add file → Upload files**). Arrastra el archivo y pulsa **Commit changes**. Usa un nombre sin tildes, eñes ni espacios: `indice-en-sucio-tfg-v2.pdf`.
+2. Pulsa **Editar la lista de documentos** (o abre `data/documents.json` en GitHub y pulsa el lápiz) y añade una ficha al principio de la lista `"documents"`, terminada en coma:
 
    ```
    { "id": "indice-en-sucio", "title": "Índice en sucio del TFG", "version": 2, "date": "2027-01-10", "type": "índice", "file": "docs/indice-en-sucio-tfg-v2.pdf", "notes": "Versión corregida.", "status": "enviado a Luis" },
@@ -151,9 +153,9 @@ Notas sobre `content/index.json`:
 
 ## 4. Preguntas para Luis
 
-Con la edición activada, todo esto se hace desde la propia página (sección 2). Sin ella:
+Con la edición activada, todo esto se hace desde la propia página (sección 2). Sin ella, directamente en GitHub:
 
-**Añadir una pregunta:** en la página **Preguntas** pulsa **Nueva pregunta**, cambia el nombre del archivo y escribe la pregunta:
+**Añadir una pregunta:** crea un archivo nuevo en `content/preguntas/` (**Add file → Create new file**) con un nombre como `2027-01-10-pregunta-corta.md`:
 
 ```
 ---
@@ -173,7 +175,7 @@ Después añade la línea al principio de la lista `"preguntas"` de `content/ind
 { "file": "preguntas/2027-01-10-pregunta-corta.md", "title": "¿Pregunta para Luis?", "date": "2027-01-10", "status": "pendiente" },
 ```
 
-**Marcarla como respondida:** pulsa **Editar en GitHub** en esa pregunta y cambia la cabecera:
+**Marcarla como respondida:** abre su archivo en GitHub, pulsa el lápiz y cambia la cabecera:
 
 ```
 status: "respondida"
@@ -187,7 +189,7 @@ Debajo de cada pregunta hay un formulario de comentarios (sección 9): la respue
 
 ## 5. Decisiones
 
-Con la edición activada, se añaden, editan y borran desde la propia página (sección 2). Sin ella, en la página **Decisiones** pulsa **Nueva decisión**:
+Con la edición activada, se añaden, editan y borran desde la propia página (sección 2). Sin ella, crea un archivo nuevo en `content/decisiones/` en GitHub:
 
 ```
 ---
@@ -216,7 +218,7 @@ rationale: "Motivo en una línea."
 | Índice en sucio | `content/paginas/indice-en-sucio.md` |
 | Bibliografía | `data/bibliografia.json` |
 
-Sin la edición activada, todas las páginas tienen un botón **Editar en GitHub** que abre directamente el archivo correspondiente. Con ella, la bibliografía, la metodología y el índice en sucio se editan desde la web (sección 2).
+Con la edición activada, la bibliografía, la metodología y el índice en sucio se editan desde la web (sección 2), y la portada y las fases tienen un botón **Editar en GitHub**. Sin ella, abre el archivo en GitHub y pulsa el lápiz.
 
 En la bibliografía, `status` es `verificada` o `por completar` (esta última muestra una etiqueta visible), y el `doi` se escribe solo con el número, por ejemplo `10.3989/loquens.2020.067`. No inventes datos: si falta algo, deja el campo vacío y marca `por completar`.
 
@@ -283,7 +285,7 @@ Si en `accessKey` hay un texto que empieza por `PEGA_AQUI`, el formulario se ve,
      > Texto del comentario.
      ```
 
-   - **Respuesta a una pregunta:** pulsa **Editar** en la pregunta y escribe la respuesta (sin la edición activada: **Editar en GitHub**, sección 4). La pregunta pasa sola al grupo «Respondidas».
+   - **Respuesta a una pregunta:** pulsa **Editar** en la pregunta y escribe la respuesta (sin la clave: directamente en GitHub, sección 4). La pregunta pasa sola al grupo «Respondidas».
    - **Comentario sobre el índice en sucio o la metodología:** pulsa **Editar esta página** y corrige o añade lo que haga falta.
 4. Pulsa **Guardar cambios** (o **Commit changes** si lo haces desde GitHub). En uno o dos minutos el cambio está en la web.
 

@@ -136,7 +136,17 @@
     return repoBase() + "/upload/" + C.repo.branch + "/" + encodePath(dir);
   };
 
+  /* ---------- Modo autor ----------
+   * Solo quien tiene la clave del editor en este navegador (localStorage) ve
+   * botones de edición y ayudas para añadir contenido. El resto, por ejemplo Luis,
+   * solo ve el contenido y los formularios de comentarios. */
+  TFG.canEdit = function () {
+    try { return !!localStorage.getItem("tfg-clave-github"); } catch (e) { return false; }
+  };
+  if (TFG.canEdit()) document.documentElement.classList.add("edicion");
+
   TFG.editButton = function (path, label) {
+    if (!TFG.canEdit()) return "";
     return '<a class="boton boton-sec" href="' + TFG.esc(TFG.editUrl(path)) + '" target="_blank" rel="noopener">' +
       TFG.esc(label || "Editar en GitHub") + "</a>";
   };
