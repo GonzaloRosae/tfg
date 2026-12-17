@@ -202,23 +202,26 @@ Ya está configurado; esta sección es solo de referencia.
 
 Al final de cada entrada de avances, del índice en sucio, de la metodología y de cada pregunta hay un formulario con dos campos, **Nombre** y **Comentario**, y el botón **Enviar comentario**. Quien comenta no necesita ninguna cuenta. Lo que escribe te llega por correo a través de Web3Forms (<https://web3forms.com>), un servicio gratuito que reenvía formularios. Los comentarios **no se publican solos** en la web: tú decides qué pasar a la página.
 
-### Conseguir la clave de Web3Forms (una sola vez)
+### La clave de Web3Forms
 
-1. Entra en <https://web3forms.com>. En el cuadro para crear la clave de acceso («Create Access Key»), escribe el correo en el que quieres recibir los comentarios, por ejemplo `gonzalo.delarosapalacio@alum.uca.es`, y envíalo. No hace falta crear una cuenta ni contraseña.
-2. Te llega un correo de Web3Forms con la clave: una serie larga de letras y números separados por guiones. Si no aparece en unos minutos, mira en la carpeta de correo no deseado.
-3. Abre `config.js` en GitHub, pulsa el lápiz y sustituye `PEGA_AQUI_TU_CLAVE_DE_WEB3FORMS` por la clave, sin borrar las comillas:
+**Ya está puesta** en `config.js`, con la cuenta de Web3Forms de `gonzalo.delarosapalacio@alum.uca.es`: los comentarios llegan a ese correo. Estos pasos quedan como referencia, por si algún día hay que crear una clave nueva:
+
+1. Entra en <https://web3forms.com>, crea una cuenta con el correo en el que quieres recibir los comentarios y elige el plan gratuito.
+2. En «Create Your First Form» (o, más adelante, al crear un formulario nuevo en el panel de <https://app.web3forms.com>), escribe un nombre para reconocerlo en «Form Name», por ejemplo `TFG · comentarios`, y `gonzalorosae.es/tfg` en «Website URL». Pulsa **Create Form**.
+3. En el paso siguiente aparece la clave de acceso («access key»): una serie larga de letras y números separados por guiones. Cópiala. Siempre se puede volver a consultar en el panel de Web3Forms.
+4. Abre `config.js` en GitHub, pulsa el lápiz y pega la clave en `accessKey`, sin borrar las comillas:
 
    ```
    web3forms: {
-     accessKey: "aquí-va-la-clave-que-te-ha-llegado"
+     accessKey: "aquí-va-la-clave"
    }
    ```
 
-4. Pulsa **Commit changes**. En uno o dos minutos el formulario ya funciona. Para probarlo, deja un comentario de prueba en cualquier entrada y comprueba que te llega el correo.
+5. Pulsa **Commit changes**. En uno o dos minutos el formulario ya usa la clave nueva. Para comprobarlo, deja un comentario de prueba en cualquier entrada y mira que te llega el correo (la primera vez, revisa también la carpeta de correo no deseado).
 
-La clave puede quedar a la vista en el repositorio público: según Web3Forms, solo sirve para enviarte correos a ti. Si algún día empieza a llegarte spam, pide una clave nueva con el mismo correo y cámbiala en `config.js`.
+La clave puede quedar a la vista en el repositorio público: según Web3Forms, solo sirve para enviarte correos a ti. Si algún día empieza a llegarte spam, crea una clave nueva en el panel de Web3Forms y cámbiala en `config.js`.
 
-Mientras la clave no esté puesta, el formulario se ve, pero al enviarlo muestra un aviso con un enlace para mandar el comentario por correo.
+Si en `accessKey` hay un texto que empieza por `PEGA_AQUI`, el formulario se ve, pero al enviarlo muestra un aviso con un enlace para mandar el comentario por correo.
 
 ### Cómo funciona en el día a día
 

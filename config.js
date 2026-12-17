@@ -15,9 +15,10 @@
  *
  *  3. web3forms: la clave del formulario de comentarios. Los comentarios
  *     te llegan por correo a través de Web3Forms (https://web3forms.com).
- *     Sustituye PEGA_AQUI_TU_CLAVE_DE_WEB3FORMS por la clave que te envían
- *     por correo (los pasos están en el README). La clave puede ser pública:
- *     solo sirve para enviarte correos a ti.
+ *     Si algún día cambias de clave, pega la nueva aquí, entre las comillas
+ *     (los pasos están en el README). La clave puede ser pública: solo sirve
+ *     para enviarte correos a ti. Si la sustituyes por un texto que empiece
+ *     por PEGA_AQUI, el formulario deja de enviar y muestra el enlace de correo.
  */
 window.TFG_CONFIG = {
   repo: {
@@ -29,6 +30,6 @@ window.TFG_CONFIG = {
   email: "gonzalo.delarosapalacio@alum.uca.es",
 
   web3forms: {
-    accessKey: "PEGA_AQUI_TU_CLAVE_DE_WEB3FORMS"
+    accessKey: "ade99356-9612-4519-b7bb-91cf880443e8"
   }
 };
