@@ -35,7 +35,39 @@ La regla general: **el texto va en archivos `.md` y los listados van en archivos
 
 ---
 
-## 2. Añadir una entrada de avances desde el navegador
+## 2. Añadir, editar y borrar entradas de avances
+
+### La forma fácil: el editor de la web
+
+La web tiene un editor propio para las entradas de **Avances**. Escribes en un formulario normal (título, fecha, fase, etiquetas, resumen, documentos relacionados y texto) y, al pulsar **Publicar entrada**, la web guarda en GitHub el archivo `.md` y su línea de `content/index.json` a la vez, en un solo cambio. No hay que tocar el índice ni preocuparse por las comas.
+
+**Activarlo (una sola vez por navegador):**
+
+1. Abre <https://gonzalorosae.es/tfg/editar.html>. Como aún no hay clave, la página explica los pasos.
+2. Crea en GitHub una clave de acceso limitada a este repositorio: entra en <https://github.com/settings/personal-access-tokens/new> y rellena:
+   - **Token name:** por ejemplo, `Web del TFG`.
+   - **Expiration:** la duración que prefieras. Cuando caduque, crea otra y pégala de nuevo.
+   - **Repository access:** **Only select repositories** → `GonzaloRosae/tfg`.
+   - **Permissions → Repository permissions → Contents:** **Read and write**.
+3. Pulsa **Generate token**, copia la clave (empieza por `github_pat_`), pégala en `editar.html` y pulsa **Guardar la clave**. La web comprueba que funciona.
+
+La clave se guarda **solo en ese navegador** (no va al repositorio ni a ningún otro sitio). En el móvil o en otro ordenador hay que pegarla otra vez. Luis no tiene clave, así que no ve ningún botón de edición.
+
+**Usarlo:**
+
+- **Nueva entrada:** en **Avances**, pulsa **Nueva entrada** (con la edición activada, abre el editor de la web en vez de GitHub). El nombre del archivo se crea solo a partir de la fecha y el título.
+- **Editar:** abre la entrada y pulsa **Editar**. El texto se lee directamente de GitHub, así que siempre es la versión más reciente.
+- **Borrar:** abre la entrada y pulsa **Borrar** (pide confirmación), o usa **Borrar entrada** dentro del editor. Se borran el archivo y su línea del índice. GitHub guarda una copia en el historial, así que se puede recuperar.
+- **Vista previa** enseña cómo quedará el texto antes de guardarlo.
+- Después de guardar, la web publicada tarda uno o dos minutos en mostrar el cambio.
+- Si cambias la fecha de una entrada ya creada, el nombre del archivo se queda como estaba. No pasa nada: la web ordena por la fecha de dentro.
+- **Desactivar** (al pie del editor) borra la clave de ese navegador. Si pierdes un dispositivo o crees que alguien tiene la clave, bórrala también en GitHub: **Settings → Developer settings → Personal access tokens → Fine-grained tokens**.
+
+El editor solo cubre las entradas de Avances. Preguntas, decisiones, documentos y páginas se siguen editando como se explica abajo.
+
+### La otra forma: el editor de GitHub
+
+Sin la edición activada, todo funciona como antes:
 
 1. Abre la página **Avances** de la web y pulsa **Nueva entrada**. Se abre el editor de GitHub en la carpeta `content/avances` con una plantilla ya escrita. (Si no aparece la plantilla, en la misma página, dentro de «Cómo añadir una entrada desde el navegador», está para copiarla.)
 2. Cambia el nombre del archivo: la fecha y dos o tres palabras, **sin tildes, sin eñes y sin espacios**. Por ejemplo: `2027-01-10-piloto-de-grabacion.md`.
@@ -271,6 +303,7 @@ y abre <http://localhost:8000/>.
 - Las páginas llevan `noindex, nofollow` para que la web no aparezca en los buscadores. El `robots.txt` está incluido, pero los buscadores solo leen el que está en la raíz del dominio (aquí, `gonzalorosae.es/robots.txt`, que es el de la web personal), así que la protección real son las etiquetas `noindex`.
 - No subas nunca grabaciones, datos de participantes ni información personal de nadie más allá de tu nombre y el de Luis.
 - Los comentarios del formulario pasan por Web3Forms y te llegan por correo; no se guardan en el repositorio ni se publican en la web hasta que tú los copies. Al copiarlos, deja fuera cualquier dato personal que no deba ser público.
+- La clave de GitHub del editor permite cambiar el repositorio: actívala solo en tus propios dispositivos. Está limitada al repositorio `tfg` y solo a su contenido.
 - Los commits llevan el nombre y el correo configurados en git. Si prefieres no mostrar tu correo, GitHub ofrece una dirección `noreply` en **Settings → Emails**.
 
 ---
@@ -279,6 +312,8 @@ y abre <http://localhost:8000/>.
 
 - **Aviso rojo en una página:** casi siempre es una coma o unas comillas en un `.json`. El aviso dice qué archivo es.
 - **Un cambio no aparece:** espera uno o dos minutos y recarga. A veces la caché de GitHub tarda hasta diez minutos.
+- **El editor dice que «el repositorio ha cambiado mientras guardabas»:** se ha guardado otro cambio a la vez (por ejemplo, desde GitHub). Recarga la página y vuelve a guardar; si ya habías escrito mucho, copia antes el texto.
+- **El editor dice que GitHub no acepta la clave:** ha caducado o está mal copiada. Pulsa **Desactivar**, crea una clave nueva y pégala.
 - **Una entrada no aparece en la lista:** falta su línea en `content/index.json`, o la ruta de `file` no coincide con el nombre real del archivo (mayúsculas, tildes, extensión).
 
 ---
@@ -290,6 +325,7 @@ Para quien mantenga la web (o para Claude Code):
 - `assets/js/app.js`: núcleo. Pinta la cabecera y el pie, gestiona el modo oscuro, carga `content/index.json` y los `.md` (con `fetch`), construye los enlaces de edición a partir de `config.js` y pinta el formulario de comentarios (`TFG.commentForm`).
 - `assets/js/markdown.js`: un analizador de Markdown propio y pequeño, sin dependencias externas. Admite encabezados, párrafos, negrita, cursiva, enlaces, listas anidadas, citas, tablas, código y líneas horizontales. No admite HTML en bruto (se muestra como texto).
 - `assets/js/paginas/*.js`: un archivo por página. Cada HTML indica su página con `data-page` en `<body>`.
+- `assets/js/editor.js` y `assets/js/paginas/editar.js`: el editor de entradas. Con la clave guardada en `localStorage` (`tfg-clave-github`), usa la API de Git de GitHub (`git/refs`, `git/trees`, `git/commits`) para hacer un único commit con el `.md` y `content/index.json`. Lee el índice del mismo commit sobre el que escribe y actualiza la rama sin forzar, así que si alguien ha cambiado algo entretanto, el guardado falla en vez de pisarlo. Escribe el índice con el mismo formato de una línea por archivo.
 - La búsqueda se hace en el navegador: lee el índice, los `.md` y `data/documents.json` y no distingue mayúsculas ni tildes.
 - El formulario de comentarios envía con `fetch` un JSON a `https://api.web3forms.com/submit` con `access_key`, `subject` («[TFG web] Nuevo comentario»), `from_name`, `Pagina`, `URL`, `Nombre` y `Comentario` (más `botcheck` si un robot marca la casilla oculta). Muestra la confirmación o el error en la misma página, sin recargarla.
 - No hay compilación: lo que está en `main` es exactamente lo que se publica.

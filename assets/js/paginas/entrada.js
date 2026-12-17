@@ -28,6 +28,7 @@
       var newer = entries[pos - 1];
       var older = entries[pos + 1];
       var latest = TFG.latestVersions(docs);
+      var canEdit = !!(TFG.gh && TFG.gh.canEdit());
 
       TFG.setTitle(e.title);
 
@@ -56,12 +57,39 @@
           ? '<p class="aviso aviso-error">No se encuentra el archivo <code>' + TFG.esc(e.path) + "</code>.</p>"
           : '<div class="prosa">' + TFG.md(e.body) + "</div>") +
         related +
-        '<p class="botones">' + TFG.editButton(e.path, "Editar esta entrada en GitHub") + "</p>" +
+        '<p class="botones">' +
+        (canEdit
+          ? '<a class="boton" href="editar.html?id=' + encodeURIComponent(e.slug) + '">Editar</a>' +
+            '<button type="button" class="boton boton-peligro" id="b-borrar-entrada">Borrar</button>'
+          : "") +
+        TFG.editButton(e.path, "Editar esta entrada en GitHub") + "</p>" +
+        '<div id="estado-borrado" aria-live="polite"></div>' +
         '<nav class="paginacion" aria-label="Otras entradas">' +
         (older ? '<a class="anterior" href="entrada.html?id=' + encodeURIComponent(older.slug) + '">← ' + TFG.mdInline(older.title) + "</a>" : "") +
         (newer ? '<a class="siguiente" href="entrada.html?id=' + encodeURIComponent(newer.slug) + '">' + TFG.mdInline(newer.title) + " →</a>" : "") +
         "</nav>" +
         TFG.commentsSection("comentar-entrada");
+
+      var del = document.getElementById("b-borrar-entrada");
+      if (del) {
+        del.addEventListener("click", function () {
+          if (!window.confirm("¿Borrar la entrada «" + e.title + "»? Desaparecerá de la web (GitHub guarda una copia en el historial).")) return;
+          del.disabled = true;
+          del.textContent = "Borrando…";
+          TFG.gh.deleteEntry(e.file, e.title).then(function () {
+            TFG.resetCache();
+            el.innerHTML = '<p class="migas"><a href="avances.html">← Avances</a></p><h1>Entrada borrada</h1>' +
+              '<div class="envio-ok" role="status"><p>«' + TFG.esc(e.title) + '» se ha borrado.</p></div>' +
+              '<p class="texto-suave">La web publicada tarda uno o dos minutos en mostrar el cambio.</p>' +
+              '<p class="botones"><a class="boton" href="avances.html">Volver a Avances</a></p>';
+          }, function (err) {
+            del.disabled = false;
+            del.textContent = "Borrar";
+            document.getElementById("estado-borrado").innerHTML =
+              '<div class="envio-error" role="alert"><p><strong>No se ha podido borrar.</strong></p><p>' + TFG.esc(err.message) + "</p></div>";
+          });
+        });
+      }
 
       TFG.commentForm(document.getElementById("comentar-entrada"), {
         title: "Avance: " + e.title,

@@ -51,9 +51,12 @@
     var elFilters = document.getElementById("filtros");
     var elCount = document.getElementById("recuento");
 
+    // Con la edición activada en este navegador, «Nueva entrada» abre el editor de la web.
     document.getElementById("acciones").innerHTML =
-      '<a class="boton" href="' + TFG.esc(TFG.newFileUrl("content/avances", today + "-titulo-corto.md", template(today))) +
-      '" target="_blank" rel="noopener">Nueva entrada</a>' +
+      (TFG.gh && TFG.gh.canEdit()
+        ? '<a class="boton" href="editar.html">Nueva entrada</a>'
+        : '<a class="boton" href="' + TFG.esc(TFG.newFileUrl("content/avances", today + "-titulo-corto.md", template(today))) +
+          '" target="_blank" rel="noopener">Nueva entrada</a>') +
       TFG.editButton("content/index.json", "Editar la lista de entradas");
 
     document.getElementById("ayuda").innerHTML =

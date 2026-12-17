@@ -1166,6 +1166,115 @@ th {
   border-top: 1px solid var(--borde);
 }
 
+/* ---------- Editor de entradas (solo para el autor) ---------- */
+
+.form-editor {
+  display: grid;
+  gap: 1rem;
+  max-width: var(--ancho-texto);
+  margin-top: 1rem;
+}
+
+.fila-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+}
+
+.campo select {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+}
+
+.campo select:focus {
+  border-color: var(--acento);
+  outline: 3px solid var(--acento-suave);
+  outline-offset: 0;
+}
+
+.campo textarea.texto-largo {
+  min-height: 22rem;
+}
+
+fieldset.campo {
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem 0.8rem;
+  margin: 0;
+}
+
+fieldset.campo legend {
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0 0.3rem;
+}
+
+.casilla {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  font-weight: 400 !important;
+}
+
+.campo .casilla input {
+  width: auto;
+  flex: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ayuda-campo {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.boton-peligro {
+  color: var(--error);
+  border-color: var(--error);
+  background: transparent;
+}
+
+.boton-peligro:hover {
+  background: var(--error-suave);
+  color: var(--error);
+}
+
+.enlace {
+  font: inherit;
+  color: var(--acento);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.vista-previa {
+  border: 1px dashed var(--borde);
+  border-radius: var(--radio);
+  padding: 1rem 1.25rem;
+}
+
+.pasos li {
+  margin-bottom: 0.4rem;
+}
+
+.sesion-edicion {
+  margin-top: 2rem;
+}
+
+.form-editor .boton:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
 /* ---------- Decisiones ---------- */
 
 .lista-decisiones {
