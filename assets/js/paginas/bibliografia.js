@@ -17,15 +17,20 @@
     return /[.?!]$/.test(t) ? t : t + ".";
   }
 
-  function reference(r) {
+  function reference(r, canEdit) {
     var pending = TFG.normalize(r.status) === "por completar";
-    return "<li>" +
+    var key = canEdit ? TFG.gh.refKey(r) : "";
+    return "<li" + (canEdit ? ' data-ref="' + TFG.esc(key) + '"' : "") + ">" +
       TFG.esc(r.authors) + " (" + TFG.esc(r.year) + "). " +
       TFG.mdInline(end(r.title)) +
       (r.source ? " <em>" + TFG.mdInline(end(r.source)) + "</em>" : "") +
       link(r) +
       (pending ? TFG.badge("por completar") : "") +
       (r.note ? '<span class="nota">' + TFG.mdInline(r.note) + "</span>" : "") +
+      (canEdit
+        ? '<span class="acciones-fila">' + TFG.gh.itemButtons("editar.html?tipo=referencia&ref=" + encodeURIComponent(key), key) + "</span>" +
+          '<span class="estado-borrado" aria-live="polite"></span>'
+        : "") +
       "</li>";
   }
 
@@ -35,10 +40,23 @@
 
   TFG.pages.bibliografia = function () {
     var el = document.getElementById("bibliografia");
+    var canEdit = !!(TFG.gh && TFG.gh.canEdit());
 
-    document.getElementById("acciones").innerHTML = TFG.editButton("data/bibliografia.json", "Editar la bibliografía en GitHub");
+    document.getElementById("acciones").innerHTML = canEdit
+      ? '<a class="boton" href="editar.html?tipo=referencia">Nueva referencia</a>'
+      : TFG.editButton("data/bibliografia.json", "Editar la bibliografía en GitHub");
 
-    document.getElementById("ayuda").innerHTML =
+    if (canEdit) {
+      var sum = document.querySelector("details.ayuda summary");
+      if (sum) sum.textContent = "Cómo añadir, completar y borrar referencias";
+      document.getElementById("ayuda").innerHTML =
+        "<ul>" +
+        "<li><strong>Nueva referencia</strong> abre un formulario con autores, año, título, publicación, DOI, tema, estado y nota.</li>" +
+        "<li><strong>Editar</strong>, en cada referencia, abre el formulario ya relleno; úsalo también para completar las que están «por completar».</li>" +
+        "<li><strong>Borrar</strong> la quita de la lista. GitHub guarda una copia en el historial.</li>" +
+        "<li>El orden lo pone la web: por tema y, dentro de cada tema, por autor y año.</li>" +
+        "</ul>";
+    } else document.getElementById("ayuda").innerHTML =
       '<p>Las referencias están en <code>data/bibliografia.json</code>. Pulsa <a href="' + TFG.esc(TFG.editUrl("data/bibliografia.json")) +
       '" target="_blank" rel="noopener">Editar la bibliografía en GitHub</a> y añade una ficha a la lista «references», terminada en coma:</p>' +
       "<pre><code>" + TFG.esc('{ "theme": "Percepción", "authors": "Apellido, N.", "year": "2025", "title": "Título del trabajo", "source": "Revista, 1(1), 1-20", "doi": "", "url": "", "status": "por completar", "note": "Por qué importa, en una línea." },') + "</code></pre>" +
@@ -60,14 +78,26 @@
         if (!group.length) return;
         group.sort(function (a, b) { return sortKey(a).localeCompare(sortKey(b), "es"); });
         html += '<section aria-labelledby="tema-' + TFG.slug(theme) + '"><h2 id="tema-' + TFG.slug(theme) + '">' + TFG.esc(theme) + "</h2>" +
-          '<ul class="referencias">' + group.map(reference).join("") + "</ul></section>";
+          '<ul class="referencias">' + group.map(function (r) { return reference(r, canEdit); }).join("") + "</ul></section>";
       });
 
       var loose = refs.filter(function (r) { return !r.theme; });
       if (loose.length) {
-        html += "<section><h2>Sin tema</h2><ul class=\"referencias\">" + loose.map(reference).join("") + "</ul></section>";
+        html += "<section><h2>Sin tema</h2><ul class=\"referencias\">" + loose.map(function (r) { return reference(r, canEdit); }).join("") + "</ul></section>";
       }
       el.innerHTML = html;
+
+      if (canEdit) {
+        TFG.gh.wireDeletes(el, {
+          noun: "la referencia",
+          box: "li[data-ref]",
+          find: function (key) {
+            var r = refs.filter(function (x) { return TFG.gh.refKey(x) === key; })[0];
+            return r && { name: TFG.gh.refLabel(r), remove: function () { return TFG.gh.deleteReference(r); } };
+          },
+          done: function (box, it) { box.outerHTML = '<li class="borrado">' + TFG.gh.deletedNotice(it.name) + "</li>"; }
+        });
+      }
     }).catch(function (err) {
       TFG.fail(el, err);
     });

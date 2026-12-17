@@ -6,6 +6,16 @@
   "use strict";
   var TFG = window.TFG;
 
+  // Con la edición activada, «Editar» abre el editor de la web; si no, GitHub.
+  function editButton(path) {
+    var gh = TFG.gh;
+    if (gh && gh.canEdit()) {
+      var id = Object.keys(gh.pages).filter(function (k) { return gh.pages[k].path === path; })[0];
+      if (id) return '<a class="boton" href="editar.html?tipo=pagina&id=' + encodeURIComponent(id) + '">Editar esta página</a>';
+    }
+    return TFG.editButton(path, "Editar esta página en GitHub");
+  }
+
   TFG.pages.pagina = function () {
     var el = document.getElementById("pagina");
     var path = document.body.getAttribute("data-md");
@@ -18,7 +28,7 @@
         (d.updated ? '<p class="meta">Actualizado el ' + TFG.dateTag(d.updated) + "</p>" : "") +
         (d.summary ? '<p class="entradilla">' + TFG.mdInline(d.summary) + "</p>" : "") +
         '<div class="prosa">' + page.html + "</div>" +
-        '<p class="botones">' + TFG.editButton(path, "Editar esta página en GitHub") + "</p>" +
+        '<p class="botones">' + editButton(path) + "</p>" +
         TFG.commentsSection("comentar-pagina");
       TFG.commentForm(document.getElementById("comentar-pagina"), {
         title: d.title || document.title,

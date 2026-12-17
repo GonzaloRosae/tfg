@@ -1,10 +1,11 @@
 /*
  * Edición desde la web (solo para el autor).
  *
- * Guarda y borra entradas de Avances directamente en el repositorio de GitHub,
+ * Guarda y borra avances, preguntas, decisiones, referencias de la bibliografía
+ * y páginas de texto directamente en el repositorio de GitHub,
  * usando una clave de acceso personal que se guarda solo en este navegador
- * (localStorage). Cada guardado o borrado es un único cambio (commit) que
- * toca a la vez el archivo .md y content/index.json.
+ * (localStorage). Cada guardado o borrado es un único cambio (commit); en las
+ * colecciones toca a la vez el archivo .md y su línea de content/index.json.
  *
  * Sin clave, este archivo no hace nada visible: los botones de edición no aparecen.
  */
@@ -31,6 +32,47 @@
   };
   gh.clearToken = function () {
     try { localStorage.removeItem(KEY); } catch (e) { /* nada */ }
+  };
+
+  /* ---------- Botones «Editar» y «Borrar» en las listas ---------- */
+
+  gh.itemButtons = function (editHref, key) {
+    return '<a class="boton boton-sec boton-peq" href="' + TFG.esc(editHref) + '">Editar</a>' +
+      '<button type="button" class="boton boton-peligro boton-peq" data-borrar="' + TFG.esc(key) + '">Borrar</button>';
+  };
+
+  // Un solo manejador para todos los «Borrar» de una lista.
+  // opts: noun («la pregunta»), box (selector del elemento que contiene el botón),
+  // find(key) → { name, remove() → promesa } y done(box, item) tras borrar.
+  gh.wireDeletes = function (root, opts) {
+    root.addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button[data-borrar]");
+      if (!btn || !root.contains(btn)) return;
+      var item = opts.find(btn.getAttribute("data-borrar"));
+      if (!item) return;
+      if (!window.confirm("¿Borrar " + opts.noun + " «" + item.name + "»? Desaparecerá de la web (GitHub guarda una copia en el historial).")) return;
+      var box = btn.closest(opts.box);
+      var status = box.querySelector(".estado-borrado");
+      btn.disabled = true;
+      btn.textContent = "Borrando…";
+      if (status) status.innerHTML = "";
+      item.remove().then(function () {
+        TFG.resetCache();
+        opts.done(box, item);
+      }, function (err) {
+        btn.disabled = false;
+        btn.textContent = "Borrar";
+        var html = '<div class="envio-error" role="alert"><p><strong>No se ha podido borrar.</strong></p><p>' + TFG.esc(err.message) + "</p></div>";
+        if (status) status.innerHTML = html;
+        else window.alert("No se ha podido borrar. " + err.message);
+      });
+    });
+  };
+
+  // Aviso que sustituye a lo que se acaba de borrar.
+  gh.deletedNotice = function (name) {
+    return '<div class="envio-ok borrado" role="status"><p>«' + TFG.esc(name) + "» se ha borrado. " +
+      "La web publicada tarda uno o dos minutos en reflejarlo.</p></div>";
   };
 
   /* ---------- Llamadas a la API ---------- */
@@ -126,15 +168,17 @@
     return '"' + String(v == null ? "" : v).replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
   }
 
-  var ORDER = ["title", "date", "phase", "tags", "summary", "documents"];
+  var ORDER = ["title", "date", "updated", "phase", "status", "answer", "answer_date", "who", "rationale",
+    "tags", "summary", "documents"];
 
   // Cabecera y cuerpo de un .md, con los campos en el orden habitual.
+  // Sin texto, el archivo acaba justo después de la cabecera (como las decisiones escritas a mano).
   gh.buildMarkdown = function (data, body) {
     var keys = ORDER.filter(function (k) { return k in data; })
       .concat(Object.keys(data).filter(function (k) { return ORDER.indexOf(k) === -1; }));
     var lines = keys.map(function (k) { return k + ": " + yamlValue(data[k]); });
     var text = String(body || "").replace(/\r\n?/g, "\n").replace(/^\n+/, "").replace(/\s+$/, "");
-    return "---\n" + lines.join("\n") + "\n---\n\n" + text + "\n";
+    return "---\n" + lines.join("\n") + "\n---\n" + (text ? "\n" + text + "\n" : "");
   };
 
   function jsonValue(v) {
@@ -160,49 +204,70 @@
   };
 
   // Nombre de archivo: fecha y unas palabras del título, sin tildes, eñes ni símbolos.
-  gh.fileSlug = function (date, title) {
+  gh.fileSlug = function (date, title, fallback) {
     var words = String(title).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
       .replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
     var short = [];
     words.forEach(function (w) {
       if (short.length < 6 && (short.join("-") + "-" + w).length <= 50) short.push(w);
     });
-    return date + "-" + (short.join("-") || "entrada");
+    return date + "-" + (short.join("-") || fallback || "entrada");
   };
 
-  /* ---------- Entradas de Avances ---------- */
+  /* ---------- Colecciones: avances, preguntas y decisiones ---------- */
 
-  function manifestItem(file, d) {
-    return { file: file, title: d.title, date: d.date, phase: d.phase, tags: d.tags, summary: d.summary };
+  // Qué guarda content/index.json de cada tipo y cómo se llaman los cambios en GitHub.
+  var KINDS = {
+    avances: {
+      item: function (file, d) {
+        return { file: file, title: d.title, date: d.date, phase: d.phase, tags: d.tags, summary: d.summary };
+      },
+      fallback: "entrada", nuevo: "Nueva entrada: ", edita: "Edita la entrada: ", borra: "Borra la entrada: "
+    },
+    preguntas: {
+      item: function (file, d) { return { file: file, title: d.title, date: d.date, status: d.status }; },
+      fallback: "pregunta", nuevo: "Nueva pregunta: ", edita: "Edita la pregunta: ", borra: "Borra la pregunta: "
+    },
+    decisiones: {
+      item: function (file, d) { return { file: file, title: d.title, date: d.date, who: d.who, rationale: d.rationale }; },
+      fallback: "decision", nuevo: "Nueva decisión: ", edita: "Edita la decisión: ", borra: "Borra la decisión: "
+    }
+  };
+  gh.kinds = KINDS;
+
+  function fileOf(it) {
+    return typeof it === "string" ? it : it.file;
   }
 
-  // Crea o actualiza una entrada. entry: { file (solo al editar), data, body }.
-  gh.saveEntry = function (entry) {
+  // Crea o actualiza un archivo de una colección. entry: { file (solo al editar), data, body }.
+  // El archivo .md y su línea de content/index.json cambian en un único commit.
+  gh.saveItem = function (kind, entry) {
+    var K = KINDS[kind];
     var base;
     return head().then(function (h) {
       base = h;
       return gh.readFile(MANIFEST, base.sha);
     }).then(function (text) {
       var m = JSON.parse(text);
-      if (!Array.isArray(m.avances)) m.avances = [];
-      var files = m.avances.map(function (it) { return typeof it === "string" ? it : it.file; });
+      if (!Array.isArray(m[kind])) m[kind] = [];
+      var files = m[kind].map(fileOf);
       var file = entry.file;
       var isNew = !file;
       if (isNew) {
-        var slug = gh.fileSlug(entry.data.date, entry.data.title);
+        var slug = gh.fileSlug(entry.data.date, entry.data.title, K.fallback);
         var n = 2;
-        file = "avances/" + slug + ".md";
-        while (files.indexOf(file) !== -1) file = "avances/" + slug + "-" + (n++) + ".md";
-        m.avances.unshift(manifestItem(file, entry.data));
+        file = kind + "/" + slug + ".md";
+        while (files.indexOf(file) !== -1) file = kind + "/" + slug + "-" + (n++) + ".md";
+        m[kind].unshift(K.item(file, entry.data));
       } else {
         var pos = files.indexOf(file);
-        if (pos === -1) m.avances.unshift(manifestItem(file, entry.data));
-        else m.avances[pos] = manifestItem(file, entry.data);
+        if (pos === -1) m[kind].unshift(K.item(file, entry.data));
+        else m[kind][pos] = K.item(file, entry.data);
       }
       return commit(base, [
         { path: "content/" + file, content: gh.buildMarkdown(entry.data, entry.body) },
         { path: MANIFEST, content: gh.buildManifest(m) }
-      ], (isNew ? "Nueva entrada: " : "Edita la entrada: ") + entry.data.title).then(function (res) {
+      ], (isNew ? K.nuevo : K.edita) + entry.data.title).then(function (res) {
         res.file = file;
         res.slug = file.split("/").pop().replace(/\.md$/, "");
         return res;
@@ -211,18 +276,111 @@
   };
 
   // Borra el archivo .md y su línea del índice, en un solo cambio.
-  gh.deleteEntry = function (file, title) {
+  gh.deleteItem = function (kind, file, title) {
     var base;
     return head().then(function (h) {
       base = h;
       return gh.readFile(MANIFEST, base.sha);
     }).then(function (text) {
       var m = JSON.parse(text);
-      m.avances = (m.avances || []).filter(function (it) { return (typeof it === "string" ? it : it.file) !== file; });
+      m[kind] = (m[kind] || []).filter(function (it) { return fileOf(it) !== file; });
       return commit(base, [
         { path: "content/" + file, remove: true },
         { path: MANIFEST, content: gh.buildManifest(m) }
-      ], "Borra la entrada: " + (title || file));
+      ], KINDS[kind].borra + (title || file));
     });
+  };
+
+  gh.saveEntry = function (entry) { return gh.saveItem("avances", entry); };
+  gh.deleteEntry = function (file, title) { return gh.deleteItem("avances", file, title); };
+
+  /* ---------- Páginas de texto (Metodología, Índice en sucio) ---------- */
+
+  // Solo estas páginas se pueden editar desde la web: archivo → página donde se ve.
+  gh.pages = {
+    "metodologia": { path: "content/paginas/metodologia.md", href: "metodologia.html", nav: "metodologia" },
+    "indice-en-sucio": { path: "content/paginas/indice-en-sucio.md", href: "indice.html", nav: "indice" }
+  };
+
+  gh.savePage = function (path, data, body) {
+    return head().then(function (base) {
+      return commit(base, [{ path: path, content: gh.buildMarkdown(data, body) }],
+        "Edita la página: " + (data.title || path));
+    });
+  };
+
+  /* ---------- Bibliografía (data/bibliografia.json) ---------- */
+
+  var BIB = "data/bibliografia.json";
+  var REF_KEYS = ["theme", "authors", "year", "title", "source", "doi", "url", "status", "note"];
+
+  // Mismo formato que a mano: los temas en una línea y una línea por referencia.
+  gh.buildBibliography = function (b) {
+    var parts = Object.keys(b).map(function (k) {
+      var v = b[k];
+      if (!Array.isArray(v)) return "  " + JSON.stringify(k) + ": " + JSON.stringify(v);
+      if (!v.length) return "  " + JSON.stringify(k) + ": []";
+      if (typeof v[0] !== "object") return "  " + JSON.stringify(k) + ": " + jsonValue(v);
+      return "  " + JSON.stringify(k) + ": [\n" + v.map(function (r) { return "    " + jsonLine(r); }).join(",\n") + "\n  ]";
+    });
+    return "{\n" + parts.join(",\n\n") + "\n}\n";
+  };
+
+  // Clave estable de una referencia, para enlazar a su edición.
+  gh.refKey = function (r) {
+    return TFG.slug([r.authors, r.year, r.title].join(" "));
+  };
+
+  gh.refLabel = function (r) {
+    return (r.authors || "Sin autor") + " (" + (r.year || "s. f.") + ")";
+  };
+
+  function cleanRef(r) {
+    var out = {};
+    REF_KEYS.forEach(function (k) { out[k] = String(r[k] == null ? "" : r[k]).trim(); });
+    Object.keys(r).forEach(function (k) { if (!(k in out)) out[k] = r[k]; });
+    return out;
+  }
+
+  function sameRef(a, b) {
+    return JSON.stringify(a) === JSON.stringify(b);
+  }
+
+  // Lee la bibliografía de GitHub y localiza la referencia original (si se edita o borra).
+  function withBibliography(original, change, message) {
+    var base;
+    return head().then(function (h) {
+      base = h;
+      return gh.readFile(BIB, base.sha);
+    }).then(function (text) {
+      var b = JSON.parse(text);
+      if (!Array.isArray(b.references)) b.references = [];
+      var pos = -1;
+      if (original) {
+        b.references.forEach(function (r, i) { if (pos === -1 && sameRef(r, original)) pos = i; });
+        if (pos === -1) throw new Error("Esa referencia ha cambiado en GitHub desde que abriste la página. Recarga y vuelve a intentarlo.");
+      }
+      change(b, pos);
+      return commit(base, [{ path: BIB, content: gh.buildBibliography(b) }], message);
+    });
+  }
+
+  // original: la referencia tal como estaba (null si es nueva). ref: los datos nuevos.
+  gh.saveReference = function (original, ref) {
+    var r = cleanRef(ref);
+    return withBibliography(original, function (b, pos) {
+      if (r.theme) {
+        if (!Array.isArray(b.themes)) b.themes = [];
+        if (b.themes.indexOf(r.theme) === -1) b.themes.push(r.theme);
+      }
+      if (pos === -1) b.references.push(r);
+      else b.references[pos] = r;
+    }, (original ? "Edita la referencia: " : "Nueva referencia: ") + gh.refLabel(r));
+  };
+
+  gh.deleteReference = function (original) {
+    return withBibliography(original, function (b, pos) {
+      b.references.splice(pos, 1);
+    }, "Borra la referencia: " + gh.refLabel(original));
   };
 })();

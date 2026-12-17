@@ -35,11 +35,11 @@ La regla general: **el texto va en archivos `.md` y los listados van en archivos
 
 ---
 
-## 2. Añadir, editar y borrar entradas de avances
+## 2. Añadir, editar y borrar contenido desde la web
 
 ### La forma fácil: el editor de la web
 
-La web tiene un editor propio para las entradas de **Avances**. Escribes en un formulario normal (título, fecha, fase, etiquetas, resumen, documentos relacionados y texto) y, al pulsar **Publicar entrada**, la web guarda en GitHub el archivo `.md` y su línea de `content/index.json` a la vez, en un solo cambio. No hay que tocar el índice ni preocuparse por las comas.
+La web tiene un editor propio para **Avances**, **Preguntas**, **Decisiones**, **Bibliografía** y las páginas **Metodología** e **Índice en sucio**. Escribes en un formulario normal y, al guardar, la web hace el cambio en GitHub ella sola: en avances, preguntas y decisiones guarda a la vez el archivo `.md` y su línea de `content/index.json`, en un solo cambio. No hay que tocar el índice ni preocuparse por las comas.
 
 **Activarlo (una sola vez por navegador):**
 
@@ -55,15 +55,28 @@ La clave se guarda **solo en ese navegador** (no va al repositorio ni a ningún 
 
 **Usarlo:**
 
-- **Nueva entrada:** en **Avances**, pulsa **Nueva entrada** (con la edición activada, abre el editor de la web en vez de GitHub). El nombre del archivo se crea solo a partir de la fecha y el título.
-- **Editar:** abre la entrada y pulsa **Editar**. El texto se lee directamente de GitHub, así que siempre es la versión más reciente.
-- **Borrar:** abre la entrada y pulsa **Borrar** (pide confirmación), o usa **Borrar entrada** dentro del editor. Se borran el archivo y su línea del índice. GitHub guarda una copia en el historial, así que se puede recuperar.
+Con la edición activada, los botones de GitHub de cada sección se cambian por los del editor:
+
+| Sección | Añadir | Editar y borrar |
+|---|---|---|
+| Avances | **Nueva entrada** | **Editar** y **Borrar** en cada entrada de la lista y dentro de cada entrada |
+| Preguntas | **Nueva pregunta** | **Editar** y **Borrar** en cada pregunta |
+| Decisiones | **Nueva decisión** | **Editar** y **Borrar** en cada decisión |
+| Bibliografía | **Nueva referencia** | **Editar** y **Borrar** en cada referencia |
+| Metodología e Índice en sucio | (no se añaden) | **Editar esta página**, al final de la página (no se borran) |
+
+- **Nombres de archivo:** en avances, preguntas y decisiones se crean solos a partir de la fecha y el título.
+- **Preguntas respondidas:** abre la pregunta con **Editar** y escribe la respuesta de Luis. El estado pasa solo a «Respondida» y se pone la fecha de hoy (puedes cambiarla).
+- **Bibliografía:** el tema se elige de la lista o se escribe uno nuevo, que se añade a los temas. El DOI va solo con el número (si pegas el enlace entero, la web lo recorta). El orden lo pone la web: por tema y, dentro, por autor y año.
+- **Páginas:** al guardar, la fecha de «Actualizado el» pasa a ser la de hoy (se puede cambiar en el formulario).
+- **Borrar** siempre pide confirmación. Se borra el archivo (o la ficha de la bibliografía) y su línea del índice. GitHub guarda una copia en el historial, así que se puede recuperar.
+- El texto se lee directamente de GitHub al abrir el editor, así que siempre es la versión más reciente.
 - **Vista previa** enseña cómo quedará el texto antes de guardarlo.
 - Después de guardar, la web publicada tarda uno o dos minutos en mostrar el cambio.
 - Si cambias la fecha de una entrada ya creada, el nombre del archivo se queda como estaba. No pasa nada: la web ordena por la fecha de dentro.
 - **Desactivar** (al pie del editor) borra la clave de ese navegador. Si pierdes un dispositivo o crees que alguien tiene la clave, bórrala también en GitHub: **Settings → Developer settings → Personal access tokens → Fine-grained tokens**.
 
-El editor solo cubre las entradas de Avances. Preguntas, decisiones, documentos y páginas se siguen editando como se explica abajo.
+El editor no cubre los documentos (sección 3), la portada (`content/paginas/inicio.md`) ni las fases (`data/estado.json`): esos se siguen editando en GitHub. Dos entradas con la misma fecha salen en el orden de `content/index.json`; ese orden no se cambia desde la web.
 
 ### La otra forma: el editor de GitHub
 
@@ -138,6 +151,8 @@ Notas sobre `content/index.json`:
 
 ## 4. Preguntas para Luis
 
+Con la edición activada, todo esto se hace desde la propia página (sección 2). Sin ella:
+
 **Añadir una pregunta:** en la página **Preguntas** pulsa **Nueva pregunta**, cambia el nombre del archivo y escribe la pregunta:
 
 ```
@@ -172,7 +187,7 @@ Debajo de cada pregunta hay un formulario de comentarios (sección 9): la respue
 
 ## 5. Decisiones
 
-En la página **Decisiones** pulsa **Nueva decisión**:
+Con la edición activada, se añaden, editan y borran desde la propia página (sección 2). Sin ella, en la página **Decisiones** pulsa **Nueva decisión**:
 
 ```
 ---
@@ -201,7 +216,7 @@ rationale: "Motivo en una línea."
 | Índice en sucio | `content/paginas/indice-en-sucio.md` |
 | Bibliografía | `data/bibliografia.json` |
 
-Todas las páginas tienen un botón **Editar en GitHub** que abre directamente el archivo correspondiente.
+Sin la edición activada, todas las páginas tienen un botón **Editar en GitHub** que abre directamente el archivo correspondiente. Con ella, la bibliografía, la metodología y el índice en sucio se editan desde la web (sección 2).
 
 En la bibliografía, `status` es `verificada` o `por completar` (esta última muestra una etiqueta visible), y el `doi` se escribe solo con el número, por ejemplo `10.3989/loquens.2020.067`. No inventes datos: si falta algo, deja el campo vacío y marca `por completar`.
 
@@ -260,7 +275,7 @@ Si en `accessKey` hay un texto que empieza por `PEGA_AQUI`, el formulario se ve,
 1. **Luis comenta.** Escribe su nombre y su comentario al final de una entrada, de una página o de una pregunta, y pulsa **Enviar comentario**. Sin salir de la página, ve el aviso «Comentario enviado. Gracias, Luis.».
 2. **Te llega un correo** con el asunto **[TFG web] Nuevo comentario**. Dentro van `Nombre`, `Comentario` y dos datos para saber a qué se refiere: `Pagina` (el título de la entrada, de la página o de la pregunta, por ejemplo «Avance: Reunión inicial con Luis Escoriza: acuerdos» o «Pregunta: …») y `URL` (la dirección exacta). Lo envía `notify@web3forms.com`. **El correo puede tardar un rato en llegar**: en la primera prueba tardó varios minutos. Si Luis te dice que ha comentado y aún no tienes el correo, mira en el panel de Web3Forms (ver «Detalles»).
 3. **Lo pasas a la web:**
-   - **Comentario sobre una entrada de avances:** abre la entrada, pulsa **Editar esta entrada en GitHub** y añade el comentario al final del texto, por ejemplo:
+   - **Comentario sobre una entrada de avances:** abre la entrada, pulsa **Editar** y añade el comentario al final del texto, por ejemplo:
 
      ```
      ## Comentario de Luis (12 de enero de 2027)
@@ -268,9 +283,9 @@ Si en `accessKey` hay un texto que empieza por `PEGA_AQUI`, el formulario se ve,
      > Texto del comentario.
      ```
 
-   - **Respuesta a una pregunta:** pulsa **Editar en GitHub** en la pregunta y márcala como respondida (sección 4): `status: "respondida"`, la respuesta en `answer` y la fecha en `answer_date`. La pregunta pasa sola al grupo «Respondidas».
-   - **Comentario sobre el índice en sucio o la metodología:** pulsa **Editar esta página en GitHub** y corrige o añade lo que haga falta.
-4. Pulsa **Commit changes**. En uno o dos minutos el cambio está en la web.
+   - **Respuesta a una pregunta:** pulsa **Editar** en la pregunta y escribe la respuesta (sin la edición activada: **Editar en GitHub**, sección 4). La pregunta pasa sola al grupo «Respondidas».
+   - **Comentario sobre el índice en sucio o la metodología:** pulsa **Editar esta página** y corrige o añade lo que haga falta.
+4. Pulsa **Guardar cambios** (o **Commit changes** si lo haces desde GitHub). En uno o dos minutos el cambio está en la web.
 
 Si el envío falla (sin conexión, clave mal copiada o un fallo de Web3Forms), el formulario no borra nada y muestra un aviso con un enlace a tu correo. Ese enlace abre el programa de correo de Luis con el comentario ya copiado, así que no se pierde.
 
@@ -325,7 +340,7 @@ Para quien mantenga la web (o para Claude Code):
 - `assets/js/app.js`: núcleo. Pinta la cabecera y el pie, gestiona el modo oscuro, carga `content/index.json` y los `.md` (con `fetch`), construye los enlaces de edición a partir de `config.js` y pinta el formulario de comentarios (`TFG.commentForm`).
 - `assets/js/markdown.js`: un analizador de Markdown propio y pequeño, sin dependencias externas. Admite encabezados, párrafos, negrita, cursiva, enlaces, listas anidadas, citas, tablas, código y líneas horizontales. No admite HTML en bruto (se muestra como texto).
 - `assets/js/paginas/*.js`: un archivo por página. Cada HTML indica su página con `data-page` en `<body>`.
-- `assets/js/editor.js` y `assets/js/paginas/editar.js`: el editor de entradas. Con la clave guardada en `localStorage` (`tfg-clave-github`), usa la API de Git de GitHub (`git/refs`, `git/trees`, `git/commits`) para hacer un único commit con el `.md` y `content/index.json`. Lee el índice del mismo commit sobre el que escribe y actualiza la rama sin forzar, así que si alguien ha cambiado algo entretanto, el guardado falla en vez de pisarlo. Escribe el índice con el mismo formato de una línea por archivo.
+- `assets/js/editor.js` y `assets/js/paginas/editar.js`: el editor de la web (`editar.html?tipo=pregunta|decision|referencia|pagina`; sin `tipo`, avances). Con la clave guardada en `localStorage` (`tfg-clave-github`), usa la API de Git de GitHub (`git/refs`, `git/trees`, `git/commits`) para hacer un único commit con el `.md` y `content/index.json`. Lee el índice del mismo commit sobre el que escribe y actualiza la rama sin forzar, así que si alguien ha cambiado algo entretanto, el guardado falla en vez de pisarlo. Escribe el índice con el mismo formato de una línea por archivo.
 - La búsqueda se hace en el navegador: lee el índice, los `.md` y `data/documents.json` y no distingue mayúsculas ni tildes.
 - El formulario de comentarios envía con `fetch` un JSON a `https://api.web3forms.com/submit` con `access_key`, `subject` («[TFG web] Nuevo comentario»), `from_name`, `Pagina`, `URL`, `Nombre` y `Comentario` (más `botcheck` si un robot marca la casilla oculta). Muestra la confirmación o el error en la misma página, sin recargarla.
 - No hay compilación: lo que está en `main` es exactamente lo que se publica.
