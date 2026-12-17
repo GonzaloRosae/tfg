@@ -226,7 +226,7 @@ Si en `accessKey` hay un texto que empieza por `PEGA_AQUI`, el formulario se ve,
 ### Cómo funciona en el día a día
 
 1. **Luis comenta.** Escribe su nombre y su comentario al final de una entrada, de una página o de una pregunta, y pulsa **Enviar comentario**. Sin salir de la página, ve el aviso «Comentario enviado. Gracias, Luis.».
-2. **Te llega un correo** con el asunto **[TFG web] Nuevo comentario**. Dentro van `Nombre`, `Comentario` y dos datos para saber a qué se refiere: `Pagina` (el título de la entrada, de la página o de la pregunta, por ejemplo «Avance: Reunión inicial con Luis Escoriza: acuerdos» o «Pregunta: …») y `URL` (la dirección exacta).
+2. **Te llega un correo** con el asunto **[TFG web] Nuevo comentario**. Dentro van `Nombre`, `Comentario` y dos datos para saber a qué se refiere: `Pagina` (el título de la entrada, de la página o de la pregunta, por ejemplo «Avance: Reunión inicial con Luis Escoriza: acuerdos» o «Pregunta: …») y `URL` (la dirección exacta). Lo envía `notify@web3forms.com`. **El correo puede tardar un rato en llegar**: en la primera prueba tardó varios minutos. Si Luis te dice que ha comentado y aún no tienes el correo, mira en el panel de Web3Forms (ver «Detalles»).
 3. **Lo pasas a la web:**
    - **Comentario sobre una entrada de avances:** abre la entrada, pulsa **Editar esta entrada en GitHub** y añade el comentario al final del texto, por ejemplo:
 
@@ -244,6 +244,7 @@ Si el envío falla (sin conexión, clave mal copiada o un fallo de Web3Forms), e
 
 Detalles:
 
+- **Copia de los comentarios en Web3Forms:** además de enviarte el correo, Web3Forms guarda cada comentario durante 30 días (plan gratuito) en su panel: entra en <https://app.web3forms.com> y abre **TFG · comentarios → Submissions**. Ahí aparecen el nombre, el comentario, la página y la dirección, aunque el correo aún no haya llegado. El plan gratuito admite 250 comentarios al mes.
 - El formulario lleva un campo oculto (`botcheck`) que las personas no ven y que Web3Forms usa para filtrar envíos automáticos de spam.
 - No se pide el correo de Luis. Para contestarle, escríbele tú directamente.
 - Si cambias el título de una entrada, los correos nuevos llevan el título nuevo; los antiguos conservan el que tenía al enviarse.
