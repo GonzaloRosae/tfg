@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <title>Avances · TFG · [ʋ] en Cádiz</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("tfg-tema");
+        if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page="avances" data-nav="avances">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header id="cabecera" class="cabecera"></header>
+
+  <main id="contenido" class="contenedor">
+    <div class="barra">
+      <h1>Avances</h1>
+      <div class="botones" id="acciones"></div>
+    </div>
+    <p class="entradilla">Diario del trabajo, de lo más reciente a lo más antiguo. Pulsa una entrada para leerla entera y comentarla.</p>
+
+    <details class="ayuda">
+      <summary>Cómo añadir una entrada desde el navegador</summary>
+      <div id="ayuda"></div>
+    </details>
+
+    <div id="filtros"></div>
+    <p class="recuento" id="recuento" aria-live="polite"></p>
+    <div id="lista"><p class="cargando">Cargando…</p></div>
+    <noscript><p class="aviso">Esta web necesita JavaScript para mostrar el contenido.</p></noscript>
+  </main>
+
+  <footer id="pie" class="pie"></footer>
+
+  <script src="config.js"></script>
+  <script src="assets/js/markdown.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/paginas/avances.js"></script>
+</body>
+</html>

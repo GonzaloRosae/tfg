@@ -1,0 +1,17 @@
+{
+  "_ayuda": "Una ficha por referencia. theme: uno de los temas de themes. status: verificada o por completar. doi: solo el número, sin https://doi.org/. No inventes datos: si falta algo, deja el campo vacío y marca por completar.",
+
+  "themes": ["El labiodentalismo en Chile", "Percepción", "Andaluz y atlas"],
+
+  "references": [
+    { "theme": "El labiodentalismo en Chile", "authors": "Cepeda, G.", "year": "1991", "title": "Trabajo sobre el debilitamiento de /b d g/ en Valdivia", "source": "", "doi": "", "url": "", "status": "por completar", "note": "Citado en Sadowsky (2010) y Soto-Barba (2020); faltan los datos editoriales." },
+    { "theme": "El labiodentalismo en Chile", "authors": "Figueroa Candia, M. A.", "year": "2016", "title": "Lenition in the production and perception of Chilean Spanish approximant consonants", "source": "Tesis doctoral, University College London", "doi": "", "url": "", "status": "verificada", "note": "" },
+    { "theme": "Percepción", "authors": "Figueroa Candia, M. A. y Evans, B. G.", "year": "2021", "title": "Perception of the bilabial-labiodental contrast in the approximant consonants of the Chilean Spanish", "source": "Loquens, 7(1), e067", "doi": "10.3989/loquens.2020.067", "url": "", "status": "verificada", "note": "Los oyentes no perciben [β̞] frente a [ʋ] de forma categórica; tensión clave para el diseño." },
+    { "theme": "Andaluz y atlas", "authors": "Herrero de Haro, A.", "year": "2024", "title": "Artículo de metodología del ALIAA", "source": "Loquens", "doi": "10.3989/loquens.2024.e108", "url": "", "status": "por completar", "note": "Falta el título exacto." },
+    { "theme": "El labiodentalismo en Chile", "authors": "Sadowsky, S.", "year": "2010", "title": "El alófono labiodental sonoro [v] del fonema /b/ en el castellano de Concepción (Chile): una investigación exploratoria", "source": "Estudios de Fonética Experimental, XIX, 231-261", "doi": "", "url": "", "status": "verificada", "note": "59,5 % de realizaciones labiodentales; la ortografía no incide." },
+    { "theme": "El labiodentalismo en Chile", "authors": "Soto-Barba, J.", "year": "2011", "title": "Variación consonántica en el habla urbana y rural de la provincia de Ñuble", "source": "RLA. Revista de Lingüística Teórica y Aplicada, 49(2), 111-127", "doi": "", "url": "", "status": "verificada", "note": "" },
+    { "theme": "El labiodentalismo en Chile", "authors": "Soto-Barba, J.", "year": "2020", "title": "Variación del fonema oclusivo bilabial sonoro en el español chileno estándar y no estándar", "source": "", "doi": "", "url": "", "status": "por completar", "note": "Falta la revista." },
+    { "theme": "El labiodentalismo en Chile", "authors": "Soto-Barba, J., Díaz, E. y Pereira, D. I.", "year": "2015", "title": "Variación alofónica y diatópica del fonema /b/ en el español de profesionales chilenos en situación de lectura en voz alta", "source": "Literatura y Lingüística, 32, 201-216", "doi": "", "url": "", "status": "verificada", "note": "" },
+    { "theme": "El labiodentalismo en Chile", "authors": "Vergara Fernández, V.", "year": "2013", "title": "Relación entre alfabetización y producción de los alófonos de /b/", "source": "Onomázein, 27, 158-170", "doi": "", "url": "", "status": "verificada", "note": "" }
+  ]
+}

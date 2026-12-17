@@ -1,0 +1,11 @@
+{
+  "_ayuda": "current_phase debe coincidir con uno de los id de phases. La fecha de última actualización no se escribe aquí: se calcula sola con la entrada de avances más reciente.",
+  "current_phase": "diseño",
+  "next_milestone": "Corregir el índice en sucio y enviárselo a Luis.",
+  "phases": [
+    { "id": "diseño", "name": "Diseño", "window": "diciembre de 2026 a enero de 2027" },
+    { "id": "grabación", "name": "Grabación", "window": "febrero de 2027" },
+    { "id": "análisis y redacción", "name": "Análisis y redacción", "window": "marzo de 2027" },
+    { "id": "entrega", "name": "Entrega", "window": "final de mayo de 2027" }
+  ]
+}

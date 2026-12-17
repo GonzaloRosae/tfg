@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <title>TFG · [ʋ] en Cádiz</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("tfg-tema");
+        if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page="inicio" data-nav="inicio">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header id="cabecera" class="cabecera"></header>
+
+  <main id="contenido" class="contenedor">
+    <div class="portada">
+      <section id="resumen" aria-label="Resumen del TFG"><p class="cargando">Cargando…</p></section>
+      <aside id="estado" class="tarjeta estado" aria-labelledby="titulo-estado"></aside>
+    </div>
+
+    <section aria-labelledby="titulo-fases">
+      <h2 id="titulo-fases">Fases del trabajo</h2>
+      <div id="fases"></div>
+    </section>
+
+    <section aria-labelledby="titulo-recientes">
+      <h2 id="titulo-recientes">Últimas entradas</h2>
+      <div id="recientes"><p class="cargando">Cargando…</p></div>
+    </section>
+    <noscript><p class="aviso">Esta web necesita JavaScript para mostrar el contenido.</p></noscript>
+  </main>
+
+  <footer id="pie" class="pie"></footer>
+
+  <script src="config.js"></script>
+  <script src="assets/js/markdown.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/paginas/inicio.js"></script>
+</body>
+</html>

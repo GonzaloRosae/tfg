@@ -1,0 +1,8 @@
+{
+  "_ayuda": "Una ficha por versión; las versiones de un mismo documento comparten id. type: índice, metodología, materiales, resultados u otro. status: borrador, enviado a Luis o definitivo. file: ruta dentro de docs/. Añade las fichas nuevas al principio, terminadas en coma.",
+
+  "documents": [
+    { "id": "indice-en-sucio", "title": "Índice en sucio del TFG", "version": 1, "date": "2026-12-17", "type": "índice", "file": "docs/indice-en-sucio-tfg-v1.pdf", "notes": "Primer borrador para corregir antes de enviar a Luis. Pendiente de subir.", "status": "borrador" },
+    { "id": "resumen-tfg", "title": "Resumen del TFG", "version": 1, "date": "2026-12-17", "type": "otro", "file": "docs/resumen-tfg.txt", "notes": "Resumen con toda la información relevante del proyecto. Pendiente de subir.", "status": "borrador" }
+  ]
+}
