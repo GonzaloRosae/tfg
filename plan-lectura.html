@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Plan de lectura · TFG · [ʋ] en Cádiz</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+  <link rel="stylesheet" href="assets/css/plan-lectura.css">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem("tfg-tema") ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (e) {}
+  </script>
+</head>
+<body data-page="plan" data-nav="bibliografia">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header id="cabecera" class="cabecera"></header>
+  <main id="contenido" class="contenedor">
+    <p class="antetitulo"><a href="bibliografia.html">Bibliografía</a> · Diseño del estudio</p>
+    <h1>Plan de lectura</h1>
+    <p class="entradilla">¿Cómo distinguir la aproximante labiodental [ʋ] de la bilabial [β̞] y de la fricativa [v]? Estas lecturas orientan la revisión de los antecedentes y el diseño de la prueba para Cádiz.</p>
+
+    <div class="plan">
+      <aside class="panel-plan" aria-label="Guía del plan">
+        <div class="personal">
+          <strong>Mi progreso</strong>
+          <span id="recuento" role="status"></span>
+          <progress id="progreso" aria-label="Tareas completadas"></progress>
+          <p>Objetivo para el <strong>6 de enero de 2027</strong> · 15–20 h en total</p>
+          <button type="button" class="boton" id="siguiente">Ir a la próxima tarea</button>
+        </div>
+        <nav aria-label="Bloques de lectura">
+          <ol>
+            <li><a href="#variantes">Las variantes de /b/</a></li>
+            <li><a href="#chile">Los estudios chilenos</a></li>
+            <li><a href="#espana">Cádiz y el resto de España</a></li>
+            <li><a href="#borrador">Borrador y prueba</a></li>
+          </ol>
+        </nav>
+        <button type="button" class="boton boton-sec" id="alternar" hidden>Activar mi lista</button>
+        <p id="aviso-plan" class="personal">Las marcas se guardan en este navegador. No se publican ni se sincronizan entre dispositivos.</p>
+      </aside>
+
+      <div class="bloques">
+        <section id="variantes" aria-labelledby="tit-variantes">
+          <p class="personal fecha-plan">18–23 de diciembre de 2026</p>
+          <h2 id="tit-variantes">Las variantes de /b/</h2>
+          <ol>
+            <li>
+              <label><input type="checkbox" id="sadowsky-2010">Leer Sadowsky (2010)</label>
+              <p>Identificar la muestra, la tarea de producción y los contextos analizados en Concepción. ¿Qué realizaciones incluye el autor bajo el símbolo [v]?</p>
+              <a target="_blank" rel="noopener" href="https://sadowsky.cl/files/Sadowsky_2010_v-labiodental_EFE.pdf">Artículo completo</a>
+              <a target="_blank" rel="noopener" href="https://sadowsky.cl/files/Sadowsky_2010_v-labiodental_EFE.pdf#page=7">Clasificación · p. 238</a>
+            </li>
+            <li>
+              <label><input type="checkbox" id="soto-2015">Leer Soto-Barba, Díaz y Pereira (2015)</label>
+              <p>Examinar cómo combinan la escucha y el vídeo. Comparar la posición de los labios en <em>ignoraba</em> y <em>débil</em> y la fricación en <em>es verdad</em>.</p>
+              <a target="_blank" rel="noopener" href="https://www.scielo.cl/pdf/lyl/n32/art11.pdf">Artículo completo</a>
+              <a target="_blank" rel="noopener" href="https://www.scielo.cl/pdf/lyl/n32/art11.pdf#page=6">Figura 1</a>
+            </li>
+            <li>
+              <label><input type="checkbox" id="videos-2009">Examinar los vídeos de Sadowsky (2009)</label>
+              <p>Clasificar primero el punto de articulación sin sonido. Repetir con audio y anotar las dudas sobre el modo. Usar los dos archivos que empiezan por <code>BF_</code> como ejemplos bilabiales.</p>
+              <a target="_blank" rel="noopener" href="https://sadowsky.cl/files/Sadowsky_SOCHIL-2009_V-Labiodental.zip">Presentación y 29 vídeos · ZIP, 57 MB</a>
+            </li>
+            <li>
+              <label><input type="checkbox" id="contraste">Comparar el 59,5 % y el 22 %</label>
+              <p>Escribir qué cuenta cada estudio como labiodental, qué casos entran en el total y qué diferencias de muestra impiden equiparar ambas cifras.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="chile" aria-labelledby="tit-chile">
+          <p class="personal fecha-plan">26–30 de diciembre de 2026</p>
+          <h2 id="tit-chile">Los estudios chilenos</h2>
+          <ol start="5">
+            <li>
+              <label><input type="checkbox" id="diaz-2020">Leer Díaz Castro, Soto-Barba y Pereira (2020)</label>
+              <p>Contrastar las dos muestras de lectura. ¿Qué diferencias podrían atribuirse al perfil sociocultural y cuáles al diseño de la prueba?</p>
+              <a target="_blank" rel="noopener" href="https://www.scielo.cl/pdf/alpha/n51/0718-2201-alpha-51-161.pdf">Artículo completo</a>
+              <a target="_blank" rel="noopener" href="https://www.scielo.cl/pdf/alpha/n51/0718-2201-alpha-51-161.pdf#page=8">Figuras 7 y 8</a>
+            </li>
+            <li>
+              <label><input type="checkbox" id="soto-2011">Leer Soto-Barba (2011)</label>
+              <p>Localizar las observaciones sobre [v] y [ʋ] en Ñuble. Anotar cómo se identifican las variantes y en qué grupos se describen.</p>
+              <a target="_blank" rel="noopener" href="https://www.scielo.cl/pdf/rla/v49n2/art06.pdf">Artículo completo</a>
+              <a target="_blank" rel="noopener" href="https://www.scielo.cl/pdf/rla/v49n2/art06.pdf#page=3">Observaciones · p. 113</a>
+            </li>
+            <li>
+              <label><input type="checkbox" id="figueroa-2020">Leer Figueroa Candia y Evans (2020)</label>
+              <p>Comparar los resultados con estímulos naturales y sintéticos. ¿Qué permite concluir una prueba de percepción sobre la variación social en la producción?</p>
+              <a target="_blank" rel="noopener" href="https://loquens.revistas.csic.es/index.php/loquens/article/download/75/222/1097">Artículo completo</a>
+            </li>
+            <li>
+              <label><input type="checkbox" id="sadowsky-2015">Leer el apartado 2.11 de Sadowsky (2015)</label>
+              <p>Anotar el papel de las vocales redondeadas y proponer ejemplos con distintas vocales antes y después de /b/.</p>
+              <a target="_blank" rel="noopener" href="https://sadowsky.cl/files/Sadowsky--2015--SOLS--Variacion-sociofonetica-consonantes.pdf#page=12">Apartado 2.11 · pp. 82–83</a>
+            </li>
+            <li>
+              <label><input type="checkbox" id="tabla">Preparar la tabla comparativa de los estudios de producción</label>
+              <p>Recoger la muestra, el tipo de habla, el método de identificación, las variantes, los resultados y su aplicación al TFG. Anotar la página que respalda cada dato.</p>
+              <a href="docs/tabla-estudios-chile.csv" download>Descargar plantilla · CSV</a>
+            </li>
+          </ol>
+        </section>
+
+        <section id="espana" aria-labelledby="tit-espana">
+          <p class="personal fecha-plan">2–4 de enero de 2027</p>
+          <h2 id="tit-espana">Cádiz y el resto de España</h2>
+          <ol start="10">
+            <li>
+              <label><input type="checkbox" id="payan-1988">Consultar a Payán Sotomayor (1988)</label>
+              <p>Revisar las realizaciones de <em>resbalar</em> en Cádiz y precisar qué papel desempeña la /s/ anterior a /b/.</p>
+              <a target="_blank" rel="noopener" href="https://rodin.uca.es/bitstream/handle/10498/25217/La%20pronunciaci%C3%B3n%20del%20espa%C3%B1ol%20en%20C%C3%A1diz.pdf?isAllowed=y&amp;sequence=1#page=40">Ejemplos · p. 39</a>
+              <a target="_blank" rel="noopener" href="https://rodin.uca.es/bitstream/handle/10498/25217/La%20pronunciaci%C3%B3n%20del%20espa%C3%B1ol%20en%20C%C3%A1diz.pdf?isAllowed=y&amp;sequence=1#page=107">Conclusiones · p. 106</a>
+            </li>
+            <li>
+              <label><input type="checkbox" id="arroniz-2025">Leer Arróniz y Willis (2025)</label>
+              <p>Comparar <em>una vaca</em> y <em>unas vacas</em>. Explicar por qué conviene analizar /sb/ aparte de los casos intervocálicos sin /s/ previa.</p>
+              <a target="_blank" rel="noopener" href="https://revistes.ub.edu/index.php/experimentalphonetics/article/download/48551/44243">Artículo completo</a>
+              <a target="_blank" rel="noopener" href="https://revistes.ub.edu/index.php/experimentalphonetics/article/download/48551/44243#page=10">Espectrogramas · p. 178</a>
+            </li>
+            <li>
+              <label><input type="checkbox" id="debate">Reconstruir el debate sobre la labiodental andaluza</label>
+              <p>Contrastar las observaciones de Llorente con la revisión de Lope Blanch sobre Granada y Alameda. Separar los ejemplos intervocálicos de los que aparecen junto a consonante.</p>
+              <a target="_blank" rel="noopener" href="https://repositorio.colmex.mx/downloads/qn59q461z?locale=en#page=3">Lope Blanch (1988) · pp. 155–159</a>
+              <a target="_blank" rel="noopener" href="https://xn--revistadefilologiaespaola-uoc.revistas.csic.es/index.php/rfe/article/download/925/1197/0#page=9">Llorente (1962) · pp. 235–236</a>
+            </li>
+            <li>
+              <label><input type="checkbox" id="rost-2024">Revisar el trabajo de Rost Bagudanch et al. (2024)</label>
+              <p>Examinar cómo se estudia la ⟨v⟩ intervocálica en el habla espontánea de Mallorca. ¿Qué podría aclarar el vídeo al distinguir [β̞] de [ʋ]?</p>
+              <a target="_blank" rel="noopener" href="https://www.sel.edu.es/wp-content/uploads/go-x/u/a08bbe82-2b51-4e97-ad0c-8ac7f0addc4a/Libro-de-resumenes-2024-FINAL.pdf#page=74">Resumen del congreso · p. 74</a>
+            </li>
+            <li>
+              <label><input type="checkbox" id="sintesis">Redactar una síntesis de los antecedentes andaluces</label>
+              <p>Dedicar unas 300 palabras a los contextos documentados en Cádiz, las dudas sobre el modo de articulación y la pregunta que queda abierta.</p>
+              <a href="bibliografia.html#tema-cadiz-y-sevilla">Bibliografía de Cádiz y Sevilla</a>
+            </li>
+          </ol>
+        </section>
+
+        <section id="borrador" aria-labelledby="tit-borrador">
+          <p class="personal fecha-plan">5–6 de enero de 2027</p>
+          <h2 id="tit-borrador">Borrador y prueba</h2>
+          <ol start="15">
+            <li>
+              <label><input type="checkbox" id="estado-cuestion">Redactar una primera versión del estado de la cuestión</label>
+              <p>Integrar la síntesis andaluza y la comparación de los estudios chilenos en un texto de 1000 a 1500 palabras. Cerrar con la aportación prevista del estudio gaditano.</p>
+              <a href="indice.html">Índice en sucio</a>
+              <a href="bibliografia.html">Bibliografía comentada</a>
+            </li>
+            <li>
+              <label><input type="checkbox" id="estimulos">Proponer de 20 a 30 palabras para la prueba</label>
+              <p>Justificar cada elección por el entorno de /b/, la grafía y el acento. Incluir casos tras pausa, nasal, líquida y /s/ para contrastarlos con la posición intervocálica.</p>
+              <a href="metodologia.html">Diseño de la prueba</a>
+              <a target="_blank" rel="noopener" href="https://loquens.revistas.csic.es/index.php/loquens/article/download/132/351#page=6">Cuestionario del ALIAA · pp. 6–7</a>
+            </li>
+            <li>
+              <label><input type="checkbox" id="indice-revision">Revisar el índice para la tutoría</label>
+              <p>Comprobar que cada pregunta de investigación tenga antecedentes y un procedimiento para responderla. Dejar el índice listo para enviar.</p>
+              <a href="indice.html">Revisar el índice</a>
+            </li>
+            <li>
+              <label><input type="checkbox" id="tutoria">Preparar las preguntas para la próxima tutoría</label>
+              <p>Priorizar las decisiones pendientes sobre la muestra, la duración de la prueba y la clasificación de los casos dudosos en audio y vídeo.</p>
+              <a href="preguntas.html">Preguntas para Luis</a>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </div>
+    <noscript><p>Activa JavaScript para marcar las tareas en este navegador.</p></noscript>
+  </main>
+  <footer id="pie" class="pie"></footer>
+  <script src="config.js"></script>
+  <script src="assets/js/markdown.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/paginas/plan-lectura.js"></script>
+</body>
+</html>
